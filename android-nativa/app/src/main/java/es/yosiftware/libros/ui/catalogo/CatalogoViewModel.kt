@@ -169,7 +169,7 @@ class CatalogoViewModel(
 
     /** A dónde vuelve la ficha si se abrió desde otra pantalla (`MobileFullscreenReturnService`). */
     private var volverDeLaFicha: (() -> Unit)? = null
-    /** Quién recibe la petición reenviada desde «Corregir y reenviar» (Mis peticiones, en el Perfil). */
+    /** Quién recibe la petición reenviada desde «Corregir datos» (Mis peticiones, en el Perfil). */
     private var alReenviar: ((PeticionDeCatalogo) -> Unit)? = null
     private var carga: Job? = null
     private var cargaDeSagas: Job? = null
@@ -469,7 +469,7 @@ class CatalogoViewModel(
     }
 
     /**
-     * «Corregir y reenviar» una petición devuelta (`openResendRequest`): el mismo modal, relleno con lo que se envió y
+     * «Corregir datos» de una petición devuelta (`openResendRequest`): el mismo modal, relleno con lo que se envió y
      * sin el cupo de activas, porque el reenvío no cuenta. [alReenviar] recibe la petición ya reenviada.
      */
     fun corregirYReenviar(devuelta: PeticionDeCatalogo, alReenviar: (PeticionDeCatalogo) -> Unit = {}) {

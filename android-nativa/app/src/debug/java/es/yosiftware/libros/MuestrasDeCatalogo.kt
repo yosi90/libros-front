@@ -53,7 +53,7 @@ import org.json.JSONObject
  *
  * Vistas: `lista`, `filtros`, `busqueda-con-saga` («general: Nacidos», sin resultados), `ficha-libro-en-coleccion`
  * («El imperio final»), `ficha-libro-fuera-coleccion` («El hobbit»), `ficha-antologia` («Arcanum ilimitado»),
- * `hoja-saga`, `peticion`, `peticion-reenvio` («Corregir y reenviar» una devuelta), `cargando`, `error` y `aviso` (el
+ * `hoja-saga`, `peticion`, `peticion-reenvio` («Corregir datos» de una devuelta, con su respuesta), `peticion-reenvio-sin-respuesta`, `cargando`, `error` y `aviso` (el
  * de «Añadido a tu biblioteca»).
  */
 class MuestrasDeCatalogo : ActividadDeLibros() {
@@ -81,9 +81,12 @@ class MuestrasDeCatalogo : ActividadDeLibros() {
             "ficha-antologia" -> vm.mostrarFichaDeMuestra(arcanum, detalle(arcanum, ARCANUM_JSON))
             "hoja-saga" -> vm.mostrarHojaDeMuestra(HojaDeSaga(bruma, listOf(heroe, imperio, pozo), cargando = false))
             "peticion" -> vm.mostrarPeticionDeMuestra(PeticionAbierta(FormularioDePeticion.alta(TipoDePeticion.LIBRO), activas = 0, consultandoActivas = false))
-            "peticion-reenvio" -> vm.mostrarPeticionDeMuestra(
+            "peticion-reenvio", "peticion-reenvio-sin-respuesta" -> vm.mostrarPeticionDeMuestra(
                 PeticionAbierta(
-                    FormularioDePeticion(TipoDePeticion.LIBRO, nombre = "El ritmo de la guerra", isbn = "9788418037191", fechaPublicacion = "2021", comentario = "Edición en tapa dura", reenvio = 1),
+                    FormularioDePeticion(
+                        TipoDePeticion.LIBRO, nombre = "El ritmo de la guerra", isbn = "9788418037191", fechaPublicacion = "2021", comentario = "Edición en tapa dura", reenvio = 1,
+                        respuesta = if (vista == "peticion-reenvio") "El ISBN no corresponde a esta edición." else "",
+                    ),
                     consultandoActivas = false,
                 ),
             )

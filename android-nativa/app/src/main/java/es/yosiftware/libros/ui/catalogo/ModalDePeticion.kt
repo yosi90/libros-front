@@ -44,8 +44,8 @@ import es.yosiftware.libros.ui.tema.rem
 /**
  * El modal de petición del catálogo: pedir un libro nuevo (el «+») o proponer una corrección de la ficha abierta, con el
  * cupo de peticiones activas de la persona en una línea y, al llegar al límite, el aviso que hace falta para decidir.
- * También «Corregir y reenviar» una petición devuelta desde Mis peticiones: relleno con lo enviado y sin el cupo, que el
- * reenvío no cuenta.
+ * También «Corregir datos» de una petición devuelta desde Mis peticiones: relleno con lo enviado y sin el cupo, que el
+ * reenvío no cuenta; en lugar del título, la respuesta de moderación con su rótulo (estilos pendientes, D1a).
  * Sin «Entidad», «Solicitud» ni «Ficha» sobre los campos (el título ya lo dice) y con una sola ayuda corta por campo
  * (ronda 1 de interfaz, C4).
  *
@@ -60,7 +60,15 @@ fun ModalDePeticion(vm: CatalogoViewModel, peticion: PeticionAbierta) {
     DialogoModal(alCerrar = vm::cerrarPeticion) {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Espacios.e4)) {
             Row {
-                TextoTitulo(formulario.titulo, Modifier.weight(1f).padding(top = Espacios.e2))
+                when {
+                    !formulario.esReenvio -> TextoTitulo(formulario.titulo, Modifier.weight(1f).padding(top = Espacios.e2))
+                    // Por qué se la devolvieron: lo que hay que tener delante al corregir. Texto normal, no un titular.
+                    formulario.respuesta.isNotEmpty() -> Column(Modifier.weight(1f).padding(top = Espacios.e2), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("Respuesta de moderación", style = Textos.rotulo.copy(color = colores.tintaSuave))
+                        Text(formulario.respuesta, style = Textos.cuerpo.copy(color = colores.tinta))
+                    }
+                    else -> Spacer(Modifier.weight(1f))
+                }
                 BotonDeIcono(Iconos.close, "Cerrar", vm::cerrarPeticion)
             }
 

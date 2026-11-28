@@ -28,7 +28,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * «Corregir y reenviar» una petición devuelta desde Mis peticiones: el modal de petición del Catálogo, relleno con lo
+ * «Corregir datos» de una petición devuelta desde Mis peticiones: el modal de petición del Catálogo, relleno con lo
  * enviado, que reenvía la misma (`PATCH …/mias/{id}/responder`) en vez de crear otra (`catalog.component.spec.ts`).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -67,7 +67,7 @@ class ReenvioDePeticionTest {
 
     private val devuelta = PeticionDeCatalogo.de(
         JSONObject(
-            """{"Id": 21, "TipoEntidad": "libro", "Accion": "alta", "EntidadId": null, "Estado": "devuelta", "ComentarioResolucion": "El ISBN no es válido.",
+            """{"Id": 21, "TipoEntidad": "libro", "Accion": "alta", "EntidadId": null, "Estado": "devuelta", "ComentarioResolucion": "  El ISBN no es válido. ",
                "Payload": {"Nombre": "La guardia del fin", "ISBN": "0", "FechaPublicacion": "2008", "Comentario": "Era el primero."}}""",
         ),
     )
@@ -78,7 +78,9 @@ class ReenvioDePeticionTest {
         m.vm.corregirYReenviar(devuelta)
         runCurrent()
         val abierta = m.vm.peticion!!
-        assertEquals("Corregir y reenviar", abierta.formulario.titulo)
+        // Sin título: arriba va la respuesta de moderación, sin los espacios de sobra (D1a).
+        assertEquals("", abierta.formulario.titulo)
+        assertEquals("El ISBN no es válido.", abierta.formulario.respuesta)
         assertEquals("Reenviar", abierta.formulario.boton)
         assertEquals("La guardia del fin", abierta.formulario.nombre)
         assertEquals("0", abierta.formulario.isbn)
@@ -145,6 +147,27 @@ class ReenvioDePeticionTest {
         assertEquals(1, m.api.pedidasA("PATCH ").size)
         assertEquals(1, recibidas.size)
         assertNull(m.vm.peticion)
+    }
+
+    @Test
+    fun sinRespuestaDeModeracionNoLlevaNadaArribaYLaSiguienteNuevaVuelveATenerTitulo() = runTest {
+        val m = montar()
+        m.api.responde("GET /peticiones/catalogo/mias", "[]")
+        for (comentario in listOf("null", "\"   \"")) {
+            m.vm.corregirYReenviar(
+                PeticionDeCatalogo.de(JSONObject("""{"Id": 22, "TipoEntidad": "libro", "Accion": "alta", "Estado": "devuelta", "ComentarioResolucion": $comentario, "Payload": {"Nombre": "Siega"}}""")),
+            )
+            val abierta = m.vm.peticion!!.formulario
+            assertEquals("", abierta.titulo)
+            assertEquals("", abierta.respuesta)
+            m.vm.cerrarPeticion()
+        }
+        m.vm.corregirYReenviar(devuelta)
+        m.vm.cerrarPeticion()
+        m.vm.pedirNuevo()
+        runCurrent()
+        assertEquals("Pedir nuevo libro", m.vm.peticion!!.formulario.titulo)
+        assertEquals("", m.vm.peticion!!.formulario.respuesta)
     }
 
     @Test
