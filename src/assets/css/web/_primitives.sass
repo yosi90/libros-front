@@ -158,8 +158,8 @@
 
 // Ficha (chip) Web, con el radio de 8 px de M3 (W4a): las de filtro de la Biblioteca y de la búsqueda del libro, las de
 // filtro activo del Catálogo y la del ámbito del buscador. Lo de 8 px se pulsa; lo redondo informa (estados, insignias).
-// Cada vista pone antes sus colores en reposo y su cursor (para que la regla no se parta en dos al emitirse); con
-// `$selected`, la ficha está siempre puesta. `$height`: 32 px; 28 dentro de un campo.
+// Una ficha que se pone y se quita es `filter-chip`; con `$selected`, la ficha está siempre puesta. `$height`: 32 px; 28
+// dentro de un campo.
 @mixin chip($gap: 4px, $padding: 0 var(--web-space-3), $selected: false, $height: 32px)
     display: inline-flex
     align-items: center
@@ -175,6 +175,20 @@
         width: 16px
         height: 16px
         font-size: 16px
+
+// Ficha de filtro que se pone y se quita (W4a): la disponibilidad de la Biblioteca y las categorías de la búsqueda del
+// libro. En reposo, papel con el contorno suave; la puesta (`.is-selected`), `chip-selected`. Los colores en reposo y el
+// cursor van antes que la ficha, para que la regla no se parta en dos al emitirse.
+@mixin filter-chip
+    color: var(--web-color-ink-muted)
+    background: var(--web-color-surface)
+    border: 1px solid var(--web-color-outline)
+    cursor: pointer
+    @include chip
+    @include focus-ring
+
+    &.is-selected
+        @include chip-selected
 
 // Insignia de no leídos (W2a), siempre en el primario: el rojo es de los errores y de lo que se borra. En una fila (el
 // carril con texto), 20 px con texto de 11.

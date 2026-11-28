@@ -131,15 +131,7 @@
     gap: var(--web-space-2)
 
     button
-        color: var(--web-color-ink-muted)
-        background: var(--web-color-surface)
-        border: 1px solid var(--web-color-outline)
-        cursor: pointer
-        @include web.chip
-        @include web.focus-ring
-
-        &.is-selected
-            @include web.chip-selected
+        @include web.filter-chip
 
 .web-library__status-tabs
     display: flex
