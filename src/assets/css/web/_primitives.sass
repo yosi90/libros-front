@@ -12,6 +12,15 @@
         outline: 2px solid var(--web-color-primary)
         outline-offset: 2px
 
+// Texto solo para lectores de pantalla: ocupa 1 px y no se ve, pero se lee.
+@mixin sr-only
+    position: absolute
+    width: 1px
+    height: 1px
+    overflow: hidden
+    clip-path: inset(50%)
+    white-space: nowrap
+
 @mixin button
     display: inline-flex
     align-items: center
@@ -55,6 +64,22 @@
     min-height: 32px
     padding: 0 var(--web-space-3)
     font-size: 13px
+
+// Peligro de contorno (W5a): la acción en la página, que aún se confirma o se puede deshacer («Eliminar club»,
+// «Salir del grupo», «Cerrar sesión»).
+@mixin button-danger
+    color: var(--web-color-danger)
+    border-color: currentColor
+
+// Peligro relleno (W5a): solo el último clic de una confirmación («¿Eliminar esta nota?» › «Eliminar»).
+@mixin button-danger-solid
+    color: var(--web-color-on-danger)
+    background: var(--web-color-danger)
+    border-color: var(--web-color-danger)
+
+    &:hover
+        background: color-mix(in srgb, var(--web-color-danger) 88%, var(--web-color-ink))
+        border-color: color-mix(in srgb, var(--web-color-danger) 88%, var(--web-color-ink))
 
 @mixin icon-button
     display: inline-grid
@@ -131,14 +156,15 @@
     background: var(--web-color-primary-soft)
     border-color: transparent
 
-// Ficha (chip) Web, con el radio de 8 px de M3: las de filtro de la Biblioteca y las de filtro activo del Catálogo.
+// Ficha (chip) Web, con el radio de 8 px de M3 (W4a): las de filtro de la Biblioteca y de la búsqueda del libro, las de
+// filtro activo del Catálogo y la del ámbito del buscador. Lo de 8 px se pulsa; lo redondo informa (estados, insignias).
 // Cada vista pone antes sus colores en reposo y su cursor (para que la regla no se parta en dos al emitirse); con
-// `$selected`, la ficha está siempre puesta.
-@mixin chip($gap: 4px, $padding: 0 var(--web-space-3), $selected: false)
+// `$selected`, la ficha está siempre puesta. `$height`: 32 px; 28 dentro de un campo.
+@mixin chip($gap: 4px, $padding: 0 var(--web-space-3), $selected: false, $height: 32px)
     display: inline-flex
     align-items: center
     gap: $gap
-    min-height: 32px
+    min-height: $height
     padding: $padding
     font: 500 13px/1 var(--web-font-ui)
     border-radius: 8px
@@ -149,6 +175,126 @@
         width: 16px
         height: 16px
         font-size: 16px
+
+// Insignia de no leídos (W2a), siempre en el primario: el rojo es de los errores y de lo que se borra. En una fila (el
+// carril con texto), 20 px con texto de 11.
+@mixin badge
+    box-sizing: border-box
+    min-width: 20px
+    padding: 1px 6px
+    color: var(--web-color-on-primary)
+    font: 700 11px/1.5 var(--web-font-ui)
+    text-align: center
+    background: var(--web-color-primary)
+    border-radius: 999px
+
+// Sobre un icono (la barra inferior y el carril plegado): 16 px con texto de 10 y un aro de 2 px del color del fondo
+// (`$ring`). Solo lo que cambia respecto a `badge`; el padre va posicionado.
+@mixin badge-on-icon($ring, $top: -2px, $right: 8px)
+    position: absolute
+    top: $top
+    right: $right
+    min-width: 16px
+    height: 16px
+    margin: 0
+    padding: 0 4px
+    font-size: 10px
+    line-height: 16px
+    box-shadow: 0 0 0 2px $ring
+
+// Pestañas subrayadas (W3a): «Universos / Estados» de la Biblioteca y los destinos del libro. 14 px; la elegida
+// (`.is-active`), en tinta y en 600, con una raya de 2 px en el primario: lo que se rellena (ficha, píldora) va en el
+// primario y lo que se subraya, en tinta. La raya es un borde, no un fondo ni una sombra, para que siga con los colores
+// forzados del sistema. Cada pestaña reserva el ancho de su texto en 600 (`data-label`, con el mismo texto) para no
+// moverse al elegirla. `$height`: el alto de cada pestaña, o `stretch` para todo el alto de la cabecera (el libro).
+@mixin tabs($height: 40px)
+    display: flex
+    @if $height == stretch
+        align-self: stretch
+        gap: 2px
+    @else
+        gap: var(--web-space-1)
+
+    button
+        display: inline-flex
+        flex-direction: column
+        align-items: center
+        justify-content: center
+        @if $height != stretch
+            min-height: $height
+        padding: 0 var(--web-space-3)
+        color: var(--web-color-ink-muted)
+        font: 500 14px/1 var(--web-font-ui)
+        white-space: nowrap
+        background: transparent
+        border: 0
+        // Con todo el alto, la raya de arriba (transparente) mantiene el texto en el centro.
+        @if $height == stretch
+            border-block: 2px solid transparent
+        @else
+            border-bottom: 2px solid transparent
+        cursor: pointer
+        @include focus-ring
+
+        &::after
+            content: attr(data-label) / ""
+            height: 0
+            overflow: hidden
+            font-weight: 600
+            visibility: hidden
+            pointer-events: none
+            user-select: none
+
+        &:hover
+            color: var(--web-color-ink)
+
+        &.is-active
+            color: var(--web-color-ink)
+            font-weight: 600
+            border-bottom-color: var(--web-color-primary)
+
+// Barra inferior Web por debajo de 600 px (W1b): la de la navegación y la de los destinos del libro. Papel, raya
+// arriba y cada destino (hijo directo) con el icono sobre el texto; el elegido (`.is-active`), en tinta y en 600, con una
+// raya de 2 px en el primario arriba. Un icono con insignia va dentro de un envoltorio posicionado.
+@mixin tabbar
+    display: flex
+    box-sizing: border-box
+    padding: 0 0 var(--app-safe-bottom, 0px)
+    background: var(--web-color-surface)
+    border-top: 1px solid var(--web-color-outline)
+
+    > *
+        display: flex
+        flex: 1
+        flex-direction: column
+        align-items: center
+        justify-content: center
+        gap: 2px
+        box-sizing: border-box
+        min-width: 0
+        min-height: 60px
+        padding: var(--web-space-1) 0
+        color: var(--web-color-ink-muted)
+        font: 500 11px/1.2 var(--web-font-ui)
+        text-decoration: none
+        background: none
+        border: 0
+        border-top: 2px solid transparent
+        cursor: pointer
+
+        mat-icon
+            width: 24px
+            height: 24px
+            font-size: 24px
+
+        &:focus-visible
+            outline: 2px solid var(--web-color-primary)
+            outline-offset: -2px
+
+        &.is-active
+            color: var(--web-color-ink)
+            font-weight: 600
+            border-top-color: var(--web-color-primary)
 
 // Estados de lectura: data-status recibe el nombre normalizado (en_marcha, leido…).
 @mixin status-pill
@@ -274,11 +420,7 @@
         animation: none
 
     b, em
-        position: absolute
-        width: 1px
-        height: 1px
-        overflow: hidden
-        clip: rect(0 0 0 0)
+        @include sr-only
         animation: none
 
     &.is-on
