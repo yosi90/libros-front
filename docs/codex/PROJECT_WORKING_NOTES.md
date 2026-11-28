@@ -31,7 +31,7 @@ Este repositorio es `book-front`: la web Angular de una aplicación personal par
 
 ## Decisiones del propietario
 
-- **Kit del ecosistema** (24/10/2026): se adopta siempre el más reciente (`ecosistema-kit/`, ignorado). Tenemos el 2026.11.7 (copiado el 27/11/2026), y el bloque de `AGENTS.md` está al día con él; el doble del SDK es el del kit 1.85 (`pruebas/yosiftware-doble/ORIGEN.md`) y la librería de la sesión de la APK, la del 1.83 (`android-nativa/yosiftware-sesion/ORIGEN.md`).
+- **Kit del ecosistema** (24/10/2026): se adopta siempre el más reciente (`ecosistema-kit/`, ignorado). Tenemos el 2026.11.8 (copiado el 28/11/2026), y el bloque de `AGENTS.md` está al día con él; el doble del SDK es el del kit 1.85 (`pruebas/yosiftware-doble/ORIGEN.md`) y la librería de la sesión de la APK, la del 1.83 (`android-nativa/yosiftware-sesion/ORIGEN.md`).
 - **Producción o QA primero:** los bugs y mejoras de sistemas que ya existen se trabajan sobre la versión productiva y van a producción tras sus comprobaciones; QA no es parada obligatoria. Las funcionalidades o sistemas nuevos se validan primero en QA y pasan a producción tras su aceptación. Si una petición mezcla ambos, se separa el arreglo de la funcionalidad nueva.
 - **Autoguardado sin pérdidas** (25/10/2026, el propietario perdió media escena al cerrar del todo la APK): lo escrito debe sobrevivir a cerrar la app del todo. El capítulo y la ficha de entidad apartan su borrador 0,4 s después de cada cambio y, al ocultarse la página, lo apartan y lo envían al momento.
 - **«Ver ediciones»** (1/10/2026): solo si la persona posee más de una edición (`hasMultipleOwnedEditions`), en las tres presentaciones; el resto, desde el Catálogo.
@@ -120,5 +120,6 @@ La CSP vive en `firebase.json` (producción; QA la deriva con `scripts/qa/prepar
 
 - La web se publica en Firebase Hosting. Versiones de la cadena: Angular 22.1 con Node 24.15.0 (`.node-version`); la matriz y los puntos de retorno de la migración, en `docs/roadmaps/common/ANGULAR_22_COMPATIBILITY.md`.
 - El GitHub Environment `qa` contiene `QA_API_BASE_URL` y los cinco secretos compartidos con el host QA. Sus valores se copiaron directamente desde el entorno cargado en el servidor y nunca pasan por archivos ni logs del frontend.
+- Los móviles de pruebas (el Honor y el Xiaomi), solo con turno del Semáforo (kit 2026.11.8, `semaforo-kit/`, ignorado; el bloque en `AGENTS.md`): se piden, se usan con `adb -s <serie>` y se sueltan siempre; ya no se avisa a las demás sesiones por mensaje.
 - En el Honor, la captura por adb se pide por display: la pantalla interior es `4630946846403687043` (`android-nativa/README.md`); con el móvil plegado, el display 0 sale negro y se usó `4630946324137792644` (1/10/2026, con la APK de Capacitor).
 - Para probar la APK sin conexión en el Honor no se usa el modo avión, que corta el ADB por wifi: se le quita la red solo a la app (`adb shell cmd connectivity set-package-networking-enabled false <paquete>`, y `true` para devolvérsela). Ese bloqueo propio también cuenta como sin red (`EstadoDeRed`, `onBlockedStatusChanged`, 27/11/2026).
