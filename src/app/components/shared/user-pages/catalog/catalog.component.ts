@@ -2,10 +2,11 @@ import { CatalogSagaMatchesComponent } from '../../common/catalog-saga/catalog-s
 import { CatalogSagaSheetComponent } from '../../common/catalog-saga/catalog-saga-sheet.component';
 import { getApiErrorCode, getApiErrorMessage } from '../../../../shared/api-error-message';
 import { getApiErrorField } from '../../../../shared/backend-field-error';
+import { canCorrectCatalogRequest, catalogRequestPayloadText } from '../../../../shared/catalog-request-labels';
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, HostListener, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { EMPTY, forkJoin, Observable, Subscription, switchMap } from 'rxjs';
 import { Saga, SagaCatalogDetail } from '../../../../interfaces/saga';
 import { orderSagasByReading } from '../../../../shared/saga-chain';
@@ -190,21 +191,22 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
     ngOnInit(): void {
         this.loadMetadata();
         // La novedad diaria de Yosiftware enlaza aquí con `?nuevos=24h`: el filtro se aplica y sale de la URL.
-        const requestedNew = this.router.url ? this.router.parseUrl(this.router.url).queryParams['nuevos'] : null;
+        const query: Params = this.router.url ? this.router.parseUrl(this.router.url).queryParams : {};
+        const requestedNew = query['nuevos'] ?? null;
         if (isCatalogNewWorksWindow(requestedNew)) {
             this.selectedNewFilter = requestedNew;
             void this.router.navigate([], { relativeTo: this.route, queryParams: { nuevos: null }, queryParamsHandling: 'merge', replaceUrl: true });
         }
         this.loadCatalog();
         // Los gestores enlazan aquí para proponer altas de su tipo.
-        const requested = this.router.url ? this.router.parseUrl(this.router.url).queryParams['request'] : null;
+        const requested = query['request'] ?? null;
         if (requested === 'libro' || requested === 'antologia' || requested === 'autor' || requested === 'universo' || requested === 'saga')
             this.openNewRequest(requested);
         // «Corregir y reenviar» de Mis peticiones: abre el formulario con lo que se envió.
-        const resendId = Number(this.router.url ? this.router.parseUrl(this.router.url).queryParams['reenviar'] : 0);
+        const resendId = Number(query['reenviar'] ?? 0);
         if (Number.isInteger(resendId) && resendId > 0)
             this.openResendFromQuery(resendId);
-        const requestedSaga = Number(this.router.url ? this.router.parseUrl(this.router.url).queryParams['saga'] : 0);
+        const requestedSaga = Number(query['saga'] ?? 0);
         if (Number.isInteger(requestedSaga) && requestedSaga > 0)
             this.openSaga(requestedSaga);
         const pendingDetail = this.viewState.consumePendingDetail();
@@ -772,7 +774,7 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
      * se reenvía (`PATCH …/mias/{id}/responder`) en vez de crear otra; no cuenta para el límite de activas.
      */
     openResendRequest(request: CatalogRequest): void {
-        const text = (key: string) => typeof request.Payload?.[key] === 'string' ? (request.Payload[key] as string) : '';
+        const text = (key: string) => catalogRequestPayloadText(request.Payload, key);
         this.requestAllowance?.unsubscribe();
         this.activeRequestCount = null;
         this.requestAllowanceError = '';
@@ -800,7 +802,7 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
         void this.router.navigate([], { relativeTo: this.route, queryParams: { reenviar: null }, queryParamsHandling: 'merge', replaceUrl: true });
         this.catalogRequestSrv.listMine('devuelta').subscribe({
             next: requests => {
-                const request = requests.find(item => item.Id === requestId && item.Estado === 'devuelta' && item.TipoEntidad !== 'otro');
+                const request = requests.find(item => item.Id === requestId && canCorrectCatalogRequest(item));
                 if (request) this.openResendRequest(request);
                 else this.snackBar.openSnackBar('Esa petición ya no está devuelta.', 'errorBar');
             },
@@ -923,8 +925,7 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
                     this.closeRequestModal();
                 },
                 error: error => {
-                    if (getApiErrorCode(error) === 'catalog_request_isbn_required' && getApiErrorField(error) === 'Payload.ISBN')
-                        this.requestIsbnError = getApiErrorMessage(error, 'Revisa el ISBN de esta edición.');
+                    this.markRequestIsbnError(error);
                     this.snackBar.openApiError(error, 'No se pudo reenviar la petición');
                     this.isSendingRequest = false;
                 },
@@ -957,8 +958,7 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
             },
             error: error => {
                 this.handleRequestLimitError(error);
-                if (getApiErrorCode(error) === 'catalog_request_isbn_required' && getApiErrorField(error) === 'Payload.ISBN')
-                    this.requestIsbnError = getApiErrorMessage(error, 'Revisa el ISBN de esta edición.');
+                this.markRequestIsbnError(error);
                 this.snackBar.openApiError(error, 'Error al enviar la petición');
                 this.isSendingRequest = false;
             },
@@ -966,6 +966,12 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
                 this.isSendingRequest = false;
             }
         });
+    }
+
+    /** Al crear o al reenviar, el ISBN que la API pide para la edición se marca bajo su campo. */
+    private markRequestIsbnError(error: unknown): void {
+        if (getApiErrorCode(error) === 'catalog_request_isbn_required' && getApiErrorField(error) === 'Payload.ISBN')
+            this.requestIsbnError = getApiErrorMessage(error, 'Revisa el ISBN de esta edición.');
     }
 
     private addApprovedEdition(type: CatalogItemType, workId: number, editionId: number): void {

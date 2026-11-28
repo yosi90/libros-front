@@ -1,7 +1,7 @@
 import { AccountSecurityComponent } from '../account-security/account-security.component';
 import { AppPreferencesComponent } from '../app-preferences/app-preferences.component';
 import { WebProfileViewComponent } from '../../../web/user/web-profile-view/web-profile-view.component';
-import { CatalogRequestField, catalogEntityLabel, catalogRequestActionLabel, catalogRequestPayloadFields, catalogRequestResponsePayload } from '../../../../shared/catalog-request-labels';
+import { CatalogRequestField, canCorrectCatalogRequest, catalogEntityLabel, catalogRequestActionLabel, catalogRequestPayloadFields, catalogRequestResponsePayload } from '../../../../shared/catalog-request-labels';
 import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatCardModule } from '@angular/material/card';
@@ -264,6 +264,11 @@ export class UserProfileComponent implements OnInit {
 
     requestActionLabel(request: CatalogRequest): string {
         return catalogRequestActionLabel(request);
+    }
+
+    /** «Corregir datos» de una devuelta: el formulario de petición del Catálogo, relleno con lo enviado. */
+    canCorrectRequest(request: CatalogRequest): boolean {
+        return canCorrectCatalogRequest(request);
     }
 
     respondReturnedRequest(request: CatalogRequest): void {

@@ -114,7 +114,7 @@
                       <span class="document__reply-actions">
                         <!-- Corregir los datos (el ISBN, por ejemplo): el formulario del Catálogo, relleno con lo enviado. «Reenviar»
                              contesta: apagado (no escondido, para que nada se mueva) hasta escribir la respuesta. -->
-                        @if (request.TipoEntidad !== 'otro') {<a class="web-button" routerLink="/dashboard/catalog" [queryParams]="{ reenviar: request.Id }">Corregir datos</a>}
+                        @if (controller.canCorrectRequest(request)) {<a class="web-button" routerLink="/dashboard/catalog" [queryParams]="{ reenviar: request.Id }">Corregir datos</a>}
                         <button class="web-button web-button--primary" type="button" [disabled]="controller.isRespondingRequest || !controller.requestResponses[request.Id]?.trim()" (click)="controller.respondReturnedRequest(request)">Reenviar</button>
                       </span>
                     </div>

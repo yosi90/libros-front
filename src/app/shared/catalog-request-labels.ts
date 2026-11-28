@@ -55,6 +55,20 @@ export function catalogRequestPayloadFields(payload: Record<string, unknown> | n
         });
 }
 
+/** Un texto del `Payload` de una petición, tal cual; vacío si falta o no es texto. */
+export function catalogRequestPayloadText(payload: Record<string, unknown> | null | undefined, key: string): string {
+    const value = payload?.[key];
+    return typeof value === 'string' ? value : '';
+}
+
+/**
+ * Si «Corregir datos» puede abrir el formulario de petición de una devuelta. Las de tipo `otro` (un comentario libre)
+ * solo se reenvían con la respuesta.
+ */
+export function canCorrectCatalogRequest(request: Pick<CatalogRequest, 'Estado' | 'TipoEntidad'>): boolean {
+    return request.Estado === 'devuelta' && request.TipoEntidad !== 'otro';
+}
+
 /**
  * El `Payload` con el que se reenvía una petición devuelta. Las de tipo `otro` solo admiten `Texto` y `Titulo` (la API
  * rechaza cualquier otra clave), así que la respuesta se añade al texto; las demás la llevan en `Comentario`.
@@ -62,8 +76,8 @@ export function catalogRequestPayloadFields(payload: Record<string, unknown> | n
 export function catalogRequestResponsePayload(request: Pick<CatalogRequest, 'TipoEntidad' | 'Payload'>, response: string): Record<string, unknown> {
     if (request.TipoEntidad !== 'otro')
         return { ...request.Payload, Comentario: response };
-    const text = typeof request.Payload?.['Texto'] === 'string' ? request.Payload['Texto'].trim() : '';
-    const title = typeof request.Payload?.['Titulo'] === 'string' ? request.Payload['Titulo'].trim() : '';
+    const text = catalogRequestPayloadText(request.Payload, 'Texto').trim();
+    const title = catalogRequestPayloadText(request.Payload, 'Titulo').trim();
     return { Texto: text ? `${text}\n\n${response}` : response, ...(title ? { Titulo: title } : {}) };
 }
 
