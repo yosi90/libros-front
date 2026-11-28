@@ -262,12 +262,6 @@
     gap: var(--web-space-2)
     margin-top: var(--web-space-3)
 
-.document__reply-actions
-    display: flex
-    flex-wrap: wrap
-    justify-content: flex-end
-    gap: var(--web-space-2)
-
     textarea
         box-sizing: border-box
         width: 100%
@@ -283,6 +277,13 @@
             border-color: var(--web-color-primary)
             box-shadow: 0 0 0 3px var(--web-color-primary-soft)
             outline: 0
+
+// «Corregir datos» y «Reenviar», en una fila (D2a).
+.document__reply-actions
+    display: flex
+    flex-wrap: wrap
+    justify-content: flex-end
+    gap: var(--web-space-2)
 
 .tone
     flex: none

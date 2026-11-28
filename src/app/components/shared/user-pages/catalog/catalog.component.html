@@ -251,9 +251,15 @@
 
 @if (isRequestModalOpen) {
   <section class="catalog-modal-backdrop" (click)="closeRequestModal()">
-    <form class="catalog-modal catalog-modal--request" (submit)="$event.preventDefault(); submitRequest()" (click)="$event.stopPropagation()">
-      <header>
-        <h2>{{requestModalTitle()}}</h2>
+    <form class="catalog-modal catalog-modal--request" [attr.aria-label]="resendingRequest ? 'Corregir datos' : null" (submit)="$event.preventDefault(); submitRequest()" (click)="$event.stopPropagation()">
+      <header [class.request-head--resend]="resendingRequest">
+        <!-- Al corregir una petición devuelta, en lugar del título, la respuesta de moderación: el formulario tapa su tarjeta. -->
+        @if (resendingRequest) {
+          @if (resendingAnswer) {<div class="request-answer"><strong>Respuesta de moderación</strong><p>{{resendingAnswer}}</p></div>}
+          @else {<span></span>}
+        } @else {
+          <h2>{{requestModalTitle()}}</h2>
+        }
         <button class="catalog-modal__close" type="button" aria-label="Cerrar" (click)="closeRequestModal()"><mat-icon>close</mat-icon></button>
       </header>
       <div class="request-target request-allowance" aria-live="polite" [hidden]="resendingRequest">

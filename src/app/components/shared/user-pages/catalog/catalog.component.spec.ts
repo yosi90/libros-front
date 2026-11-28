@@ -139,12 +139,14 @@ describe('CatalogComponent', () => {
         const { component, catalogRequestSrv, snackBar } = createComponent();
         catalogRequestSrv.respond.and.returnValue(of({ Id: 21, Estado: 'pendiente' }));
         component.openResendRequest({
-            Id: 21, TipoEntidad: 'libro', Accion: 'alta', EntidadId: null, Estado: 'devuelta',
+            Id: 21, TipoEntidad: 'libro', Accion: 'alta', EntidadId: null, Estado: 'devuelta', ComentarioResolucion: '  El ISBN no es válido. ',
             Payload: { Nombre: 'La guardia del fin', ISBN: '0', FechaPublicacion: '2008', Comentario: 'Era el primero.' }
         });
 
         expect(component.isRequestModalOpen).toBeTrue();
-        expect(component.requestModalTitle()).toBe('Corregir y reenviar');
+        // Sin título: arriba va la respuesta de moderación.
+        expect(component.requestModalTitle()).toBe('');
+        expect(component.resendingAnswer).toBe('El ISBN no es válido.');
         expect(component.requestSuggestedName).toBe('La guardia del fin');
         expect(component.requestComment).toBe('Era el primero.');
 

@@ -791,6 +791,11 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
         this.isRequestModalOpen = true;
     }
 
+    /** La respuesta de moderación de la petición que se corrige; vacía si no la tiene. */
+    get resendingAnswer(): string {
+        return this.resendingRequest?.ComentarioResolucion?.trim() ?? '';
+    }
+
     private openResendFromQuery(requestId: number): void {
         void this.router.navigate([], { relativeTo: this.route, queryParams: { reenviar: null }, queryParamsHandling: 'merge', replaceUrl: true });
         this.catalogRequestSrv.listMine('devuelta').subscribe({
@@ -835,9 +840,13 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
         this.requestAllowanceError = getApiErrorMessage(error, 'Ya tienes cinco peticiones activas. Espera a que se resuelva alguna antes de crear otra.');
     }
 
+    /**
+     * Al corregir una petición devuelta, el formulario no lleva título: arriba va la respuesta de moderación
+     * (`resendingAnswer`), que es lo que hay que tener delante para saber qué arreglar (D1a). Sin ella, nada (D1b).
+     */
     requestModalTitle(): string {
         if (this.resendingRequest)
-            return 'Corregir y reenviar';
+            return '';
         if (this.requestPicksEntity)
             return 'Proponer corrección';
         if (this.requestAction === 'edicion')
