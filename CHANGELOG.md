@@ -4,6 +4,10 @@ Versionado semántico (`ecosistema-kit/VERSIONADO.md`): una nota por versión pu
 
 ## Web
 
+### 1.6.0 (2026-11-28)
+
+Las piezas, iguales en toda la web: la barra inferior, las pestañas, las fichas y los botones de borrar (que ya se leen en oscuro). Al reenviar una petición devuelta se ve por qué la devolvieron, y «Reenviar» se enciende al escribir la respuesta.
+
 ### 1.5.0 (2026-11-28)
 
 Una petición de catálogo devuelta ya se puede corregir antes de reenviarla: «Corregir y reenviar» abre su formulario con lo que enviaste.
@@ -33,6 +37,10 @@ En el móvil, la navegación va abajo: Biblioteca, Catálogo, Comunidad (con los
 La primera con número: la versión se ve al pie de Preferencias.
 
 ## APK
+
+### 2.4.0 (2026-11-28)
+
+Un mismo selector de opciones y las mismas píldoras e insignias en toda la app. Al reenviar una petición devuelta se ve por qué la devolvieron, y «Reenviar» se enciende al escribir la respuesta.
 
 ### 2.3.0 (2026-11-28)
 
