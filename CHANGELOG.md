@@ -4,6 +4,10 @@ Versionado semántico (`ecosistema-kit/VERSIONADO.md`): una nota por versión pu
 
 ## Web
 
+### 1.6.1 (2026-11-28)
+
+Sin cambios para quien la usa: piezas repetidas unidas en un solo sitio (revisión de duplicados).
+
 ### 1.6.0 (2026-11-28)
 
 Las piezas, iguales en toda la web: la barra inferior, las pestañas, las fichas y los botones de borrar (que ya se leen en oscuro). Al reenviar una petición devuelta se ve por qué la devolvieron, y «Reenviar» se enciende al escribir la respuesta.
