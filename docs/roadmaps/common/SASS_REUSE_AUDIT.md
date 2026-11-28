@@ -42,7 +42,7 @@
 ### Prioridad media: compartir solo con evidencia de uso
 
 1. **Ellipsis de una línea.** Candidato a mixin neutral, pero solo en archivos que ya importen un parcial neutral: crear un import para una sola regla puede empeorar la legibilidad.
-2. **Texto solo para lectores de pantalla.** El patrón de 1 px/clip se repite; candidato a utility global accesible.
+2. **Texto solo para lectores de pantalla.** En Web ya es uno: el mixin `web.sr-only` y la clase global `.web-sr-only` (28/11/2026), que usan la navegación y el interruptor. Quedan copias en vistas compartidas (`narrative-rtf-editor`, `club-access-center`), fuera de la presentación Web.
 3. **Cajas de icono.** Tamaños repetidos sin semántica común (app bar, botón icónico, avatar, acción de tabla). No crear un mixin genérico: compartir dentro de cada familia cuando exista su primitive.
 
 ## Archivos de mayor deuda
