@@ -16,6 +16,43 @@
 .state
     @include web.state
 
+// El club eliminado: «Qué se conserva» pliega la frase entera (D4b), bajo «Restaurar club».
+.deleted__kept
+    width: min(100%, 360px)
+    margin-top: var(--web-space-2)
+    text-align: left
+    border-top: 1px solid var(--web-color-outline)
+
+    summary
+        display: flex
+        align-items: center
+        justify-content: space-between
+        min-height: 44px
+        color: var(--web-color-ink-muted)
+        font: 600 13px/1 var(--web-font-ui)
+        list-style: none
+        cursor: pointer
+        @include web.focus-ring
+
+        &::-webkit-details-marker
+            display: none
+
+        mat-icon
+            width: 20px
+            height: 20px
+            font-size: 20px
+            transition: transform var(--web-motion)
+
+    &[open] summary mat-icon
+        transform: rotate(180deg)
+
+    p
+        margin: 0 0 var(--web-space-2)
+
+@media (prefers-reduced-motion: reduce)
+    .deleted__kept summary mat-icon
+        transition: none
+
 .hint
     margin: var(--web-space-2) 0
     color: var(--web-color-ink-muted)

@@ -10,9 +10,13 @@
   @if (c.clubDeleted) {
     <div class="state">
       <mat-icon>inventory_2</mat-icon><strong>{{c.deletedClubName}} está eliminado</strong>
-      <p>El histórico y los miembros se conservan, pero el acceso y el chat están cerrados.</p>
       <button class="web-button web-button--primary" type="button" (click)="c.restoreClub()" [disabled]="c.isRestoringClub">{{c.isRestoringClub ? 'Restaurando…' : 'Restaurar club'}}</button>
       @if (c.actionMessage) {<p>{{c.actionMessage}}</p>}
+      <!-- La frase entera, plegada (D4b). -->
+      <details class="deleted__kept">
+        <summary>Qué se conserva<mat-icon aria-hidden="true">expand_more</mat-icon></summary>
+        <p>El histórico y los miembros se conservan, pero el acceso y el chat están cerrados.</p>
+      </details>
     </div>
   }
 
