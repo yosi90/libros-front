@@ -9,7 +9,7 @@
     <div class="filters" role="group" aria-label="Categorías de búsqueda">
       @for (category of c.categories; track category.id) {
         <button type="button" class="filter" [class.is-selected]="c.filters[category.id]" [attr.aria-pressed]="!!c.filters[category.id]"
-          (click)="c.toggleCategory(category.id)"><mat-icon aria-hidden="true">{{c.filters[category.id] ? 'check' : category.icon}}</mat-icon>{{category.label}}</button>
+          (click)="c.toggleCategory(category.id)">@if (c.filters[category.id]) {<mat-icon aria-hidden="true">check</mat-icon>}{{category.label}}</button>
       }
     </div>
   </header>
