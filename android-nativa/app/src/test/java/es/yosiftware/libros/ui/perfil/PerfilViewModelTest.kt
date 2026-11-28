@@ -130,6 +130,33 @@ class PerfilViewModelTest {
     }
 
     @Test
+    fun reenviarSeEnciendeAlEscribirLaRespuestaYSeApagaMientrasSeEnvia() = runTest {
+        val m = montar()
+        m.fuente.peticionesDelServidor = listOf(peticion(4, "devuelta"), peticion(6, "devuelta"))
+        m.vm.alEntrar()
+        runCurrent()
+        // Apagado sin respuesta, también si solo hay espacios (D2a).
+        assertFalse(m.vm.puedeReenviar(4))
+        m.vm.escribirRespuesta(4, "  ")
+        assertFalse(m.vm.puedeReenviar(4))
+        m.vm.escribirRespuesta(4, "Es la edición de 2021")
+        assertTrue(m.vm.puedeReenviar(4))
+        // Cada petición, con su respuesta.
+        assertFalse(m.vm.puedeReenviar(6))
+
+        val espera = CompletableDeferred<Unit>()
+        m.fuente.esperaAlResponder = espera
+        m.vm.reenviar(m.vm.peticiones[0])
+        runCurrent()
+        assertFalse(m.vm.puedeReenviar(4))
+        espera.complete(Unit)
+        runCurrent()
+        // Reenviada, la respuesta se borra: vuelve a estar apagado.
+        assertFalse(m.vm.puedeReenviar(4))
+        assertEquals(emptyList<String>(), m.avisos.anotados)
+    }
+
+    @Test
     fun reenviarUnaVezAunqueSePulseDosYCambiarLaPeticion() = runTest {
         val m = montar()
         m.fuente.peticionesDelServidor = listOf(peticion(4, "devuelta"), peticion(5, "pendiente"))
