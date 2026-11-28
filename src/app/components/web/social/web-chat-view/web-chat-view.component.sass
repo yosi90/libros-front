@@ -200,16 +200,10 @@
     text-overflow: ellipsis
     white-space: nowrap
 
+// La insignia de no leídos en una fila (W2a), como la del carril con texto.
 .thread__unread
     flex: none
-    min-width: 20px
-    padding: 1px 6px
-    box-sizing: border-box
-    color: var(--web-color-on-primary)
-    font-size: 11px
-    text-align: center
-    background: var(--web-color-primary)
-    border-radius: 999px
+    @include web.badge
 
 // ---------- Creación de chats ----------
 
