@@ -16,12 +16,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -51,6 +49,8 @@ import es.yosiftware.libros.datos.modelos.EstadisticasDeComunidad
 import es.yosiftware.libros.ui.adaptable.LocalVentana
 import es.yosiftware.libros.ui.componentes.Boton
 import es.yosiftware.libros.ui.componentes.Cargando
+import es.yosiftware.libros.ui.componentes.PapelDeSegmentado
+import es.yosiftware.libros.ui.componentes.Segmentado
 import es.yosiftware.libros.ui.componentes.Superficie
 import es.yosiftware.libros.ui.componentes.Tarjeta
 import es.yosiftware.libros.ui.componentes.TextoDeApoyo
@@ -301,28 +301,16 @@ private fun Bloques.catalogo(catalogo: ResumenDelCatalogo, crecimiento: Crecimie
 
 // --- Piezas. ---
 
-/** `.m-stats__tabs`: Personal y General, con la palabra, en una píldora sobre el contenedor de la superficie. */
+/** `.m-stats__tabs`: Personal y General, con el [Segmentado] común como pestañas (estilos pendientes, A1a). */
 @Composable
 private fun Pestanas(vm: EstadisticasViewModel) {
-    val colores = LocalColores.current
-    Row(
-        Modifier.fillMaxWidth().clip(Radios.pildora).background(colores.superficieContenedor).padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        listOf(PestanaDeEstadisticas.PERSONAL to "Personal", PestanaDeEstadisticas.GENERAL to "General")
-            .forEach { (pestana, nombre) ->
-                val activa = vm.pestana == pestana
-                val tinta = if (activa) colores.sobrePrimario else colores.tintaSuave
-                Box(
-                    Modifier.weight(1f).heightIn(min = 44.dp).clip(Radios.pildora)
-                        .background(if (activa) colores.primario else Color.Transparent)
-                        .selectable(selected = activa, role = Role.Tab) { vm.elegir(pestana) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(nombre, style = Textos.cuerpo.copy(fontWeight = FontWeight.Bold, color = tinta))
-                }
-            }
-    }
+    Segmentado(
+        "Estadísticas",
+        listOf(PestanaDeEstadisticas.PERSONAL to "Personal", PestanaDeEstadisticas.GENERAL to "General"),
+        vm.pestana,
+        vm::elegir,
+        papel = PapelDeSegmentado.Pestana,
+    )
 }
 
 /** Una cifra: el valor y su nombre, sin icono (ronda 1 de interfaz, S1). */
