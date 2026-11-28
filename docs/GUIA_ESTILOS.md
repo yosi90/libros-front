@@ -92,6 +92,7 @@ Fuente de verdad para decisiones visuales del frontend. Si una pantalla o ajuste
 - Sin texturas, fondos fotográficos, gradientes de madera ni sombras pesadas.
 - Movimiento de `160-240ms` para cambios de estado y navegación local. `prefers-reduced-motion` elimina desplazamientos no esenciales.
 - Todo control táctil esencial reserva al menos `44x44px`.
+- **Piezas comunes de la APK Kotlin** (estilos pendientes, 28/11/2026): un solo `Segmentado` (`ui/componentes/Segmentado.kt`, A1a: la elegida en el contenedor primario, 40 dp y 13 sp de 700, con 4 dp de margen; pestaña en Estadísticas y opción en el resto); una sola píldora de filtro (`PestanaDePalabra` con `enCaja`, A2a: 36 dp pintados y 44 al toque, el texto de las fichas y las no elegidas en la tinta suave con su contorno), en Avisos, Mensajes y Clubes; y una sola `Insignia` (A3a: 24 dp de ancho mínimo y .65 rem, en el primario).
 - Hover, tooltip y drag and drop son aceleradores, nunca el único acceso a una acción.
 - Usar `100dvh`/`100svh`, `safe-area-inset-*` y el inset del teclado cuando el shell toque el viewport.
 - En Android, la apertura del teclado conserva visible el control o caret enfocado mediante el desplazamiento mínimo del propietario de scroll más cercano. Se espera a que el viewport visual se estabilice, se reserva espacio temporal y se restaura al cerrar; no se centra indiscriminadamente el campo ni se desplaza a la vez documento y panel interno.

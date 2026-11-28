@@ -1,6 +1,6 @@
 # Duplicados pendientes de la APK Kotlin
 
-**Pausado.** Recoge lo que la auditoría completa de duplicados de la APK (hito 14 de `ROADMAP_FINALIZADO_adhesion-yosiftware-y-apk-kotlin.md`, base `6826083`, 26/10/2026) no aplicó: cambios delicados (el autoguardado), que hay que ver en el móvil o que dependen de la plataforma o del backend. También lo que dejan las revisiones de lo nuevo que pide decidir un diseño (puntos 15 a 17, de la ronda 1 de interfaz; base `23fba3fa41ec`, 28/11/2026). Quedan los puntos 8, 11 y 15 a 17. Se retoma cuando el propietario lo decida.
+**Pausado.** Recoge lo que la auditoría completa de duplicados de la APK (hito 14 de `ROADMAP_FINALIZADO_adhesion-yosiftware-y-apk-kotlin.md`, base `6826083`, 26/10/2026) no aplicó: cambios delicados (el autoguardado), que hay que ver en el móvil o que dependen de la plataforma o del backend. También lo que dejan las revisiones de lo nuevo que pide decidir un diseño (puntos 15 a 17, de la ronda 1 de interfaz; base `23fba3fa41ec`, 28/11/2026). Quedan los puntos 8 y 11 (los 15 a 17 se hicieron con la elección del lienzo de estilos pendientes, 28/11/2026). Se retoma cuando el propietario lo decida.
 
 Alcance: `android-nativa/app/`, rutas bajo `android-nativa/app/src/main/java/es/yosiftware/libros/`. La librería `android-nativa/yosiftware-sesion/` no se toca nunca; lo que le falta va como petición a la plataforma (`C:\Users\Yosi\Desktop\administracion yosiftware\docs\peticiones\`).
 
@@ -21,18 +21,9 @@ Alcance: `android-nativa/app/`, rutas bajo `android-nativa/app/src/main/java/es/
   - **Peligros si se mantiene como estaba:** arreglar un fallo del autoguardado en uno y no en el otro.
   - **Peligros del cambio:** **alto**. El propietario perdió media escena por un fallo de esto; desde la F5c (26/11/2026) los dos envían además al servidor con el mismo ciclo (`autoguardado`, `otraVez`), así que conviene unir el borrador y el envío a la vez (`docs/roadmaps/common/bugs.md`). No se toca sin las pruebas de cerrar la app del todo en el Honor.
 
-- [ ] **15. El segmentado (`.seg` del lienzo de la ronda 1)**
-  - **Descripción:** cuatro a mano, en `Row` con la píldora de la superficie contenedora: «Organizar por» (`PanelDeFiltros` de `ui/biblioteca/PantallaBiblioteca.kt`), el tipo del catálogo (`PanelDeFiltros` de `ui/catalogo/PantallaCatalogo.kt`), Personal y General (`Pestanas` de `ui/estadisticas/PantallaEstadisticas.kt`) y el sexo de la ficha (`SexoALaVista` de `ui/elementos/PantallaElementos.kt`). Los dos primeros son casi iguales (.78 frente a .76 rem; el del catálogo no dice al lector de pantalla cuál está elegido); el de Estadísticas pinta la elegida en el primario y a 44 dp, y el de la ficha, en la superficie.
-  - **Qué se espera lograr:** un `Segmentado` en `ui/componentes/`, con su grupo de opciones accesible.
-  - **Por qué no se ha hecho:** el lienzo dibuja un solo `.seg` (contenedor primario, 40 dp, 13 px de 700), pero el código copia el Sass de cada vista. Qué variante gana es de diseño: va al diseñador, y luego es un cambio pequeño.
-- [ ] **16. Las píldoras de filtro de Avisos y de Mensajes**
-  - **Descripción:** `Filtro` de `ui/avisos/PanelDeAvisos.kt` y `Filtros` de `ui/mensajes/PantallaMensajes.kt` son el mismo código (40 dp, el contenedor primario la elegida, el contorno las demás, .75 rem de 700); `PestanaDePalabra` con `enCaja` (`ui/comunidad/ComponentesDeComunidad.kt`) es casi igual, a 36 dp y con el texto de `.m-chip`.
-  - **Qué se espera lograr:** una sola pieza; probablemente `PestanaDePalabra`, movida a `ui/componentes/`, con la medida de cada uso.
-  - **Por qué no se ha hecho:** es código anterior a la ronda 1 y las medidas difieren; unirlo cambia una de las dos. Peligro bajo.
-- [ ] **17. La insignia de no leídos**
-  - **Descripción:** `Insignia` (`ui/comunidad/ComponentesDeComunidad.kt`, 20 dp y .6 rem) y la de `FilaDeConversacion` (`ui/mensajes/PantallaMensajes.kt`, 24 dp y .65 rem) hacen lo mismo con «99+».
-  - **Qué se espera lograr:** `Insignia` con su tamaño, usada por las dos.
-  - **Por qué no se ha hecho:** el tamaño es de diseño. Peligro bajo.
+- [x] **15.** Un solo `Segmentado` (`ui/componentes/Segmentado.kt`), el `.seg` de la ronda 1 (A1a: contenedor primario, 40 dp, 13 sp de 700), con su grupo accesible y el papel de pestaña o de opción: «Organizar por» de la Biblioteca, el tipo del Catálogo, Personal y General de Estadísticas y el sexo de la ficha (28/11/2026).
+- [x] **16.** Una sola píldora de filtro, `PestanaDePalabra` con `enCaja` (`ui/componentes/Pestanas.kt`; A2a: 36 dp pintados y 44 al toque, .78 rem de 700, las no elegidas en la tinta suave): los filtros de Avisos y de Mensajes y las pestañas de Clubes (28/11/2026).
+- [x] **17.** Una sola `Insignia` (`ui/componentes/Pestanas.kt`; A3a: 24 dp de ancho mínimo y .65 rem), también en la bandeja de Mensajes y en la hoja «Más» (28/11/2026).
 
 ## Lo que ya da (o debería dar) la librería de la sesión
 

@@ -5,15 +5,6 @@
 ## Pendiente
 
 - [ ] Registrar la tarea programada «Libros QA nocturna» con `scripts/qa/registrar-nocturna-servidor.ps1`. Depende del propietario: el modo automático del agente no puede registrarla. La campaña ya pasa entera desde el servidor (`scripts/qa/nocturna-servidor.ps1`, registros en `.runtime/qa-nocturna/`, aviso por Notificapp si falla). Desde GitHub no se puede: Cloudflare desafía al runner (`cf-mitigated=challenge`), y `qa-nightly.yml` solo corre `qa:ci` y `qa:browsers`.
-- [ ] Para la próxima ronda del diseñador (dudas del revisor de interfaz, 28/11/2026, antes de la APK 2.3.0; no bloquean):
-  - el formulario en modo reenvío se titula «Corregir y reenviar», igual que el botón que lo abre: con título o sin él;
-  - en una petición devuelta, «Reenviar» y «Corregir y reenviar» van seguidos y se parecen: otro nombre para el segundo («Corregir datos») o «Reenviar» solo con respuesta escrita;
-  - la denuncia de un club dice «Describe brevemente el motivo…»: ¿basta el contador «n / 1000», como en la solicitud de acceso?
-  - convendría acortar o plegar la frase del club eliminado.
-
-  Van en el mismo lienzo que las propuestas de duplicados que piden diseño (las de la F6 de abajo y las 15 a 17 de `docs/roadmaps/ecosistema/ROADMAP_PAUSADO_duplicados-apk-kotlin.md`).
-
-  Elegidas el 28/11/2026 (`docs/diseno/estilos-pendientes-2026-11/ELECCION.md`: D1a, D2a, D3a y D4b). Sus gemelas web (D1a, D2a y D4b) ya están hechas (ver Finalizado); queda la APK.
 - [ ] Regenerar con Docker la referencia Linux de `chapter-editor` (Wood): cambió la alineación de los iconos de prefijo al compartir la paleta de campos.
 - [ ] El Sass de `narrative-entity-placeholder` pasa de su presupuesto: 60 kB de 40 (aviso del `ng build` de producción, 26/11/2026). Viene de antes de la F1. Son los estilos de Mobile y Wood de ese controlador: la F3 rehízo los de la Web en su propia vista y no lo cambió. Repartirlo por presentación, al tocar Mobile o Wood.
 - [ ] Duplicados del «Cuaderno» (revisor, 26/11/2026, `1dc79411..0f3901f2`), de más coste a menos:
@@ -33,11 +24,12 @@
 ## Finalizado
 
 - [x] Estilos pendientes de la web (lienzo del diseñador, elección del propietario del 28/11/2026, `docs/diseno/estilos-pendientes-2026-11/ELECCION.md`; rama `estilos-pendientes`): una sola barra inferior (`web.tabbar`, raya arriba en tinta) para la navegación y el libro; la insignia de no leídos en el primario, también en el carril plegado; las pestañas subrayadas (`web.tabs`) en la Biblioteca y el libro; las fichas de 8 px (`web.chip` con alto) en las categorías de la búsqueda del libro y el ámbito del buscador; los dos botones de peligro globales (`web-button--danger` y `--danger-solid`, con `--web-color-on-danger`); `.web-sr-only`; `setSelectFilter` en el Catálogo. Las gemelas web de las dudas del revisor: la respuesta de moderación en lugar del título al corregir una petición (D1a), «Corregir datos» y «Reenviar» apagado sin respuesta (D2a) y la frase del club eliminado plegada (D4b). Cierra los duplicados de la F6 del revisor (28/11/2026).
-- [x] Reenviar una petición devuelta deja corregir sus campos (28/11/2026): «Corregir y reenviar» abre el formulario de petición relleno con lo enviado, en la web (1.5.0) y en la APK (2.3.0).
+- [x] Reenviar una petición devuelta deja corregir sus campos (28/11/2026): «Corregir y reenviar» (hoy «Corregir datos») abre el formulario de petición relleno con lo enviado, en la web (1.5.0) y en la APK (2.3.0).
 Lo cerrado de la APK de Capacitor, Firebase, la sesión y el login propios, la página de administración, las normas y la moderación propias se retiró con la adhesión (etiqueta `apk-capacitor-final`); su historial está en Git.
 
 ### APK Kotlin
 
+- [x] Las dudas del revisor de interfaz de antes de la APK 2.3.0, como en el lienzo de estilos pendientes (elección del 28/11/2026, `docs/diseno/estilos-pendientes-2026-11/ELECCION.md`; rama `estilos-pendientes`), ya en la APK igual que en la web: al corregir una petición devuelta, la respuesta de moderación en lugar del título y, sin ella, solo la X (D1a); «Corregir datos» y «Reenviar», en una fila, con «Reenviar» apagado sin respuesta (D2a); la denuncia de un club, solo con el campo «Motivo de la denuncia» y su contador (D3a); y la frase del club eliminado, plegada tras «Qué se conserva» (D4b).
 - [x] El texto pequeño de apoyo, con estilo propio (revisor, 28/11/2026; hecho con la ronda 1 de interfaz, 28/11/2026): `Textos.nota` (.72rem) y `Textos.rotulo` (la nota en 800), en `ui/tema/Tipografia.kt`. Las 24 copias de `Textos.cuerpo.copy(fontSize = rem(0.72)…)` los usan.
 - [x] Pantalla de entrar (29/10/2026): en compacto, solo el titular y el panel; campos sin etiqueta visible (el ejemplo dice qué es) y «con tu sesión de…» en una línea. Cabe sin desplazar.
 - [x] Al minimizar o cerrar el libro se cierra el teclado (`PantallaLibro`); en el Catálogo, los filtros y «pedir un libro» van en la fila del campo y los chips llevan margen (27/10/2026).
