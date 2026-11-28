@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -58,7 +59,11 @@ fun ModalDePeticion(vm: CatalogoViewModel, peticion: PeticionAbierta) {
     val formulario = peticion.formulario
     val cambiar = vm::cambiarPeticion
     DialogoModal(alCerrar = vm::cerrarPeticion) {
-        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(Espacios.e4)) {
+        // En reenvío no hay título a la vista: el diálogo se llama «Corregir datos» para el lector de pantalla (como en la web).
+        Column(
+            Modifier.verticalScroll(rememberScrollState()).semantics { if (formulario.esReenvio) paneTitle = "Corregir datos" },
+            verticalArrangement = Arrangement.spacedBy(Espacios.e4),
+        ) {
             Row {
                 when {
                     !formulario.esReenvio -> TextoTitulo(formulario.titulo, Modifier.weight(1f).padding(top = Espacios.e2))
