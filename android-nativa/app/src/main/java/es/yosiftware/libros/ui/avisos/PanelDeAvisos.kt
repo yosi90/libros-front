@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import es.yosiftware.libros.datos.leerFecha
 import es.yosiftware.libros.datos.modelos.AvisoDelCentro
+import es.yosiftware.libros.ui.componentes.PestanaDePalabra
 import es.yosiftware.libros.ui.componentes.Boton
 import es.yosiftware.libros.ui.componentes.BotonDeIcono
 import es.yosiftware.libros.ui.componentes.Cargando
@@ -104,8 +105,8 @@ fun PanelDeAvisos(vm: CentroDeAvisosViewModel, acciones: AccionesDelPanel, altoM
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Espacios.e1)) {
-                Filtro("Todas", !vm.soloSinLeer) { vm.elegirFiltro(false) }
-                Filtro(if (vm.contadores.noLeidas > 0) "Sin leer · ${vm.contadores.noLeidas}" else "Sin leer", vm.soloSinLeer) { vm.elegirFiltro(true) }
+                PestanaDePalabra("Todas", !vm.soloSinLeer, { vm.elegirFiltro(false) }, enCaja = true)
+                PestanaDePalabra(if (vm.contadores.noLeidas > 0) "Sin leer · ${vm.contadores.noLeidas}" else "Sin leer", vm.soloSinLeer, { vm.elegirFiltro(true) }, enCaja = true)
             }
             BotonDeIcono(Iconos.doneAll, "Marcar todas como leídas", vm::marcarTodas, color = colores.primario, habilitado = vm.contadores.noLeidas > 0)
             BotonDeIcono(Iconos.close, "Cerrar notificaciones", vm::cerrar)
@@ -137,25 +138,6 @@ fun PanelDeAvisos(vm: CentroDeAvisosViewModel, acciones: AccionesDelPanel, altoM
             Boton("Preferencias", acciones.preferencias, variante = VarianteDeBoton.Contorno, rellenoHorizontal = Espacios.e3)
             Boton("Ver todas", acciones.verTodas, variante = VarianteDeBoton.Tonal, rellenoHorizontal = Espacios.e3)
         }
-    }
-}
-
-@Composable
-private fun Filtro(texto: String, activo: Boolean, alPulsar: () -> Unit) {
-    val colores = LocalColores.current
-    val forma = RoundedCornerShape(50)
-    Box(
-        Modifier.heightIn(min = 40.dp).clip(forma)
-            .background(if (activo) colores.contenedorPrimario else colores.superficie)
-            .border(1.dp, if (activo) Color.Transparent else colores.contorno, forma)
-            .clickable(role = Role.Tab, onClick = alPulsar)
-            .padding(horizontal = Espacios.e3 + 1.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            texto, color = if (activo) colores.sobreContenedorPrimario else colores.tintaSuave,
-            style = Textos.cuerpo.copy(fontSize = rem(0.75), fontWeight = FontWeight.Bold, lineHeight = rem(0.75)),
-        )
     }
 }
 

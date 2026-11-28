@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -28,13 +27,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
@@ -47,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import es.yosiftware.libros.ui.componentes.Boton
 import es.yosiftware.libros.ui.componentes.BotonDeIcono
+import es.yosiftware.libros.ui.componentes.Insignia
 import es.yosiftware.libros.ui.componentes.VarianteDeBoton
 import es.yosiftware.libros.ui.tema.Espacios
 import es.yosiftware.libros.ui.tema.Fuentes
@@ -109,69 +106,6 @@ fun ElementoDeLista(
                 tint = colores.tintaSuave,
             )
         }
-    }
-}
-
-/** Una insignia con un número (`em`): la píldora del primario. */
-@Composable
-fun Insignia(numero: Int, modifier: Modifier = Modifier) {
-    val colores = LocalColores.current
-    Text(
-        if (numero > 99) "99+" else "$numero",
-        modifier.widthIn(min = 20.dp).clip(RoundedCornerShape(50)).background(colores.primario).padding(3.dp),
-        color = colores.sobrePrimario,
-        style = Textos.cuerpo.copy(fontSize = rem(0.6), fontWeight = FontWeight.Bold, lineHeight = rem(0.6)),
-        textAlign = TextAlign.Center,
-    )
-}
-
-/**
- * Una pestaña con la palabra, sin icono (ronda 1 de interfaz): la píldora de 40 dp de `.tab` o, con [enCaja], el chip
- * con borde de las pestañas de Clubes. La activa, en el contenedor primario; la desactivada, a .45. Con [simbolo], el
- * del ecosistema delante (lo que se abre en la web social); con [insignia], el número detrás. [descripcion] es su
- * nombre accesible si la palabra sola no lo dice todo («Personas, en la web social»).
- */
-@Composable
-fun PestanaDePalabra(
-    etiqueta: String,
-    activa: Boolean,
-    alPulsar: () -> Unit,
-    modifier: Modifier = Modifier,
-    habilitada: Boolean = true,
-    insignia: Int = 0,
-    simbolo: Boolean = false,
-    enCaja: Boolean = false,
-    descripcion: String? = null,
-) {
-    val colores = LocalColores.current
-    val forma = RoundedCornerShape(50)
-    val tinta = when {
-        activa -> colores.sobreContenedorPrimario
-        enCaja -> colores.secundario
-        else -> colores.tintaSuave
-    }
-    Row(
-        modifier.alpha(if (habilitada) 1f else 0.45f).heightIn(min = if (enCaja) 36.dp else 40.dp).clip(forma)
-            .background(if (activa) colores.contenedorPrimario else if (enCaja) colores.superficie else Color.Transparent)
-            .then(if (enCaja && !activa) Modifier.border(1.dp, colores.contorno, forma) else Modifier)
-            .clickable(enabled = habilitada, role = Role.Tab, onClick = alPulsar)
-            .semantics {
-                selected = activa
-                if (descripcion != null) contentDescription = descripcion
-            }
-            .padding(horizontal = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        if (simbolo) Icon(painterResource(Iconos.simboloYosiftware), contentDescription = null, tint = tinta, modifier = Modifier.size(15.dp))
-        Text(
-            etiqueta,
-            if (descripcion != null) Modifier.clearAndSetSemantics {} else Modifier,
-            color = tinta,
-            style = if (enCaja) Textos.chip else Textos.cuerpo.copy(fontSize = rem(0.84), fontWeight = FontWeight.SemiBold),
-            maxLines = 1,
-        )
-        if (insignia > 0) Insignia(insignia, if (descripcion != null) Modifier.clearAndSetSemantics {} else Modifier)
     }
 }
 
