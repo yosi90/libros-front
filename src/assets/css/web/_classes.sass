@@ -13,6 +13,13 @@
     .web-button--small
         @include web.button-small
 
+    // Los dos botones de peligro (W5a): de contorno en la página; relleno solo en el último clic de una confirmación.
+    .web-button--danger
+        @include web.button-danger
+
+    .web-button--danger-solid
+        @include web.button-danger-solid
+
     .icon-button
         @include web.icon-button
 
@@ -21,6 +28,9 @@
 
     .state
         @include web.state
+
+    .web-sr-only
+        @include web.sr-only
 
 // Texto RTF con color explícito que no se lee sobre el tema (ver `shared/rtf/rtf-ink.ts`):
 // se pinta con la tinta Web sin tocar el color guardado.

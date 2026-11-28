@@ -35,8 +35,8 @@
   <div class="web-library__toolbar">
     <!-- La vista, como pestañas; la disponibilidad, como fichas de filtro. -->
     <nav class="view-tabs" aria-label="Organizar por">
-      <button type="button" [class.is-selected]="controller.collectionView === 'universes'" [attr.aria-current]="controller.collectionView === 'universes' ? 'true' : null" (click)="controller.setCollectionView('universes')">Universos</button>
-      <button type="button" [class.is-selected]="controller.collectionView === 'statuses'" [attr.aria-current]="controller.collectionView === 'statuses' ? 'true' : null" (click)="controller.setCollectionView('statuses')">Estados</button>
+      <button type="button" data-label="Universos" [class.is-active]="controller.collectionView === 'universes'" [attr.aria-current]="controller.collectionView === 'universes' ? 'true' : null" (click)="controller.setCollectionView('universes')">Universos</button>
+      <button type="button" data-label="Estados" [class.is-active]="controller.collectionView === 'statuses'" [attr.aria-current]="controller.collectionView === 'statuses' ? 'true' : null" (click)="controller.setCollectionView('statuses')">Estados</button>
     </nav>
     @if (controller.collectionView === 'universes') {
       <div class="filter-chips" role="group" aria-label="Disponibilidad">

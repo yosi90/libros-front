@@ -66,6 +66,7 @@ import es.yosiftware.libros.ui.componentes.CampoDeBusqueda
 import es.yosiftware.libros.ui.componentes.Cargando
 import es.yosiftware.libros.ui.componentes.ColumnaEstirada
 import es.yosiftware.libros.ui.componentes.Portada
+import es.yosiftware.libros.ui.componentes.Segmentado
 import es.yosiftware.libros.ui.componentes.SinResultados
 import es.yosiftware.libros.ui.componentes.Tarjeta
 import es.yosiftware.libros.ui.componentes.VarianteDeBoton
@@ -190,7 +191,10 @@ private fun BotonCuadrado(@DrawableRes icono: Int, descripcion: String, activo: 
 
 // --- Los filtros. ---
 
-/** `.m-catalog__filters`: el tipo, cinco desplegables (también «Nuevos») y «Limpiar filtros». Dos columnas desde 600 dp. */
+/**
+ * `.m-catalog__filters`: el tipo (el [Segmentado] común; estilos pendientes, A1a), cinco desplegables (también «Nuevos»)
+ * y «Limpiar filtros». Dos columnas desde 600 dp.
+ */
 @Composable
 private fun PanelDeFiltros(vm: CatalogoViewModel, ancha: Boolean) {
     val colores = LocalColores.current
@@ -203,23 +207,7 @@ private fun PanelDeFiltros(vm: CatalogoViewModel, ancha: Boolean) {
     )
     Tarjeta(Modifier.fillMaxWidth().padding(start = Espacios.e3, end = Espacios.e3, top = Espacios.e3)) {
         Column(verticalArrangement = Arrangement.spacedBy(Espacios.e3)) {
-            Row(Modifier.fillMaxWidth().clip(Radios.pildora).background(colores.superficieContenedor).padding(4.dp)) {
-                TipoDeFiltro.entries.forEach { opcion ->
-                    val activa = vm.tipo == opcion
-                    Box(
-                        Modifier.weight(1f).heightIn(min = 40.dp).clip(Radios.pildora)
-                            .background(if (activa) colores.contenedorPrimario else Color.Transparent)
-                            .clickable { vm.elegirTipo(opcion) },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            opcion.etiqueta,
-                            style = Textos.cuerpo.copy(fontSize = rem(0.76), fontWeight = FontWeight.ExtraBold, lineHeight = 1.em,
-                                color = if (activa) colores.sobreContenedorPrimario else colores.tintaSuave),
-                        )
-                    }
-                }
-            }
+            Segmentado("Tipo", TipoDeFiltro.entries.map { it to it.etiqueta }, vm.tipo, vm::elegirTipo)
             if (ancha) {
                 desplegables.chunked(2).forEach { fila ->
                     Row(horizontalArrangement = Arrangement.spacedBy(Espacios.e3)) { fila.forEach { it(Modifier.weight(1f)) } }

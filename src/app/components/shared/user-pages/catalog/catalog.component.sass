@@ -470,6 +470,24 @@
 .catalog-modal--request
     width: min(720px, 100%)
 
+    // La respuesta de moderación, en lugar del título: texto normal con su rótulo, no un titular.
+    > header.request-head--resend
+        align-items: flex-start
+
+.request-answer
+    display: grid
+    flex: 1
+    gap: 2px
+    min-width: 0
+
+    strong
+        font-size: 12px
+        font-weight: 600
+
+    p
+        margin: 0
+        white-space: pre-wrap
+
 .request-form-grid
     display: grid
     grid-template-columns: repeat(3, minmax(0, 1fr))
@@ -678,6 +696,15 @@
 
         strong
             color: var(--web-color-ink)
+
+    .request-answer
+        strong
+            color: var(--web-color-ink-muted)
+
+        p
+            color: var(--web-color-ink)
+            font-size: 15px
+            line-height: 1.45
 
 @media (max-width: 720px)
     :host-context(html[data-presentation-active='web'])

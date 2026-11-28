@@ -66,6 +66,14 @@ describe('CatalogComponent', () => {
         expect(component.selectedRatingFilter).toBe(3);
         expect(component.selectedLanguageFilter).toBe('');
         expect(catalogSrv.getBooks).toHaveBeenCalledTimes(2);
+
+        // La Web pasa el valor del desplegable, sin evento; también para quitar un filtro desde su ficha.
+        component.setSelectFilter('style', '9');
+        component.setSelectFilter('new', '30d');
+        component.setSelectFilter('rating', '');
+        expect(component.selectedStyleFilter).toBe(9);
+        expect(component.selectedNewFilter).toBe('30d');
+        expect(component.selectedRatingFilter).toBe('');
     });
 
     it('el filtro «Nuevos» pide las altas del plazo y ordena de la más reciente a la más antigua', () => {
@@ -131,12 +139,14 @@ describe('CatalogComponent', () => {
         const { component, catalogRequestSrv, snackBar } = createComponent();
         catalogRequestSrv.respond.and.returnValue(of({ Id: 21, Estado: 'pendiente' }));
         component.openResendRequest({
-            Id: 21, TipoEntidad: 'libro', Accion: 'alta', EntidadId: null, Estado: 'devuelta',
+            Id: 21, TipoEntidad: 'libro', Accion: 'alta', EntidadId: null, Estado: 'devuelta', ComentarioResolucion: '  El ISBN no es válido. ',
             Payload: { Nombre: 'La guardia del fin', ISBN: '0', FechaPublicacion: '2008', Comentario: 'Era el primero.' }
         });
 
         expect(component.isRequestModalOpen).toBeTrue();
-        expect(component.requestModalTitle()).toBe('Corregir y reenviar');
+        // Sin título: arriba va la respuesta de moderación.
+        expect(component.requestModalTitle()).toBe('');
+        expect(component.resendingAnswer).toBe('El ISBN no es válido.');
         expect(component.requestSuggestedName).toBe('La guardia del fin');
         expect(component.requestComment).toBe('Era el primero.');
 

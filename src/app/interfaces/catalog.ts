@@ -74,6 +74,9 @@ export const CATALOG_NEW_WORKS_OPTIONS: ReadonlyArray<{ value: CatalogNewWorksWi
     { value: '30d', label: 'Último mes' }
 ];
 
+/** Los filtros del panel del catálogo que se eligen en un desplegable. */
+export type CatalogSelectFilterField = 'new' | 'status' | 'rating' | 'language' | 'style';
+
 export function isCatalogNewWorksWindow(value: unknown): value is CatalogNewWorksWindow {
     return value === '24h' || value === '7d' || value === '30d';
 }

@@ -29,7 +29,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -49,7 +48,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -69,6 +67,7 @@ import es.yosiftware.libros.ui.componentes.Cargando
 import es.yosiftware.libros.ui.componentes.Chip
 import es.yosiftware.libros.ui.componentes.EstadoDeChip
 import es.yosiftware.libros.ui.componentes.Portada
+import es.yosiftware.libros.ui.componentes.Segmentado
 import es.yosiftware.libros.ui.componentes.SinResultados
 import es.yosiftware.libros.ui.componentes.Tarjeta
 import es.yosiftware.libros.ui.componentes.VacioConSalida
@@ -281,34 +280,12 @@ internal fun ChipQuitable(texto: String, descripcion: String, alQuitar: () -> Un
 /**
  * `.m-library__filters`: cómo se organiza (Universos/Estados) y, con universos, la disponibilidad. Dos columnas desde
  * 600 dp. Sin las etiquetas «Organizar por» y «Disponibilidad», que quedan como nombre accesible de cada grupo: las
- * opciones ya se nombran (ronda 1 de interfaz, B2).
+ * opciones ya se nombran (ronda 1 de interfaz, B2). «Organizar por» es el [Segmentado] común (estilos pendientes, A1a).
  */
 @Composable
 private fun PanelDeFiltros(vm: BibliotecaViewModel, ancha: Boolean) {
-    val colores = LocalColores.current
     val organizar: @Composable (Modifier) -> Unit = { m ->
-        Column(m) {
-            Row(
-                Modifier.fillMaxWidth().clip(Radios.pildora).background(colores.superficieContenedor).padding(4.dp)
-                    .semantics { contentDescription = "Organizar por" }.selectableGroup(),
-            ) {
-                Vista.entries.forEach { opcion ->
-                    val activa = vm.vista == opcion
-                    Box(
-                        Modifier.weight(1f).heightIn(min = 40.dp).clip(Radios.pildora)
-                            .background(if (activa) colores.contenedorPrimario else Color.Transparent)
-                            .selectable(selected = activa, role = Role.RadioButton) { vm.elegirVista(opcion) },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            if (opcion == Vista.UNIVERSOS) "Universos" else "Estados",
-                            style = Textos.cuerpo.copy(fontSize = rem(0.78), fontWeight = FontWeight.ExtraBold, lineHeight = 1.em,
-                                color = if (activa) colores.sobreContenedorPrimario else colores.tintaSuave),
-                        )
-                    }
-                }
-            }
-        }
+        Segmentado("Organizar por", listOf(Vista.UNIVERSOS to "Universos", Vista.ESTADOS to "Estados"), vm.vista, vm::elegirVista, m)
     }
     val disponibilidad: @Composable (Modifier) -> Unit = { m ->
         Column(m) {

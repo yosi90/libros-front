@@ -71,9 +71,16 @@ test('una petición devuelta se corrige en su formulario y se reenvía, sin crea
     });
 
     await page.goto('/dashboard/profile?section=requests');
-    await page.getByRole('link', { name: 'Corregir y reenviar' }).click();
+    // «Reenviar» contesta: apagado hasta escribir la respuesta (D2a).
+    const reply = page.locator('.document__reply');
+    await expect(reply.getByRole('button', { name: 'Reenviar' })).toBeDisabled();
+    await reply.getByRole('textbox').fill('Es la edición en tapa dura.');
+    await expect(reply.getByRole('button', { name: 'Reenviar' })).toBeEnabled();
+    await page.getByRole('link', { name: 'Corregir datos' }).click();
     const modal = page.locator('.catalog-modal--request');
-    await expect(modal.getByRole('heading', { name: 'Corregir y reenviar' })).toBeVisible();
+    // Sin título: arriba, la respuesta de moderación (D1a).
+    await expect(modal.locator('.request-answer')).toContainText('El ISBN no es válido.');
+    await expect(modal.locator('header h2')).toHaveCount(0);
     await expect(modal.getByRole('textbox', { name: 'Nombre' })).toHaveValue('La guardia del fin');
     await modal.getByRole('textbox', { name: /ISBN/ }).fill('9780306406157');
     await modal.getByRole('button', { name: 'Reenviar' }).click();

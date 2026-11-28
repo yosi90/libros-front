@@ -175,7 +175,9 @@ class CatalogoTest {
             FormularioDePeticion(TipoDePeticion.LIBRO, null, "La guardia del fin", "0", "2008", "Una saga.", "Era el primero.", reenvio = 21),
             alta,
         )
-        assertEquals("Corregir y reenviar", alta.titulo)
+        // Sin título ni respuesta de moderación (esta devuelta no la trae): solo la X (D1b).
+        assertEquals("", alta.titulo)
+        assertEquals("", alta.respuesta)
         assertEquals("Reenviar", alta.boton)
         assertEquals("alta", alta.accion)
         // El ISBN de relleno no se envía: hay que corregirlo.

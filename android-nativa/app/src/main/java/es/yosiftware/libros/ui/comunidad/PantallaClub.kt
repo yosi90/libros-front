@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -42,12 +43,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import es.yosiftware.libros.datos.modelos.DetalleDeClub
 import es.yosiftware.libros.datos.modelos.visible
 import es.yosiftware.libros.ui.adaptable.LocalVentana
@@ -66,6 +71,7 @@ import es.yosiftware.libros.ui.componentes.Tarjeta
 import es.yosiftware.libros.ui.componentes.TextoTitulo
 import es.yosiftware.libros.ui.componentes.VarianteDeBoton
 import es.yosiftware.libros.ui.estadisticas.FilasDeEstadistica
+import es.yosiftware.libros.ui.tema.Alturas
 import es.yosiftware.libros.ui.tema.Espacios
 import es.yosiftware.libros.ui.tema.Fuentes
 import es.yosiftware.libros.ui.tema.Iconos
@@ -157,14 +163,41 @@ private fun Mensaje(texto: String, error: Boolean = false, accion: Pair<String, 
     }
 }
 
+/** El club eliminado, visto por quien puede restaurarlo: el título, «Restaurar club» y, plegado, qué se conserva (D4b). */
 @Composable
 private fun Eliminado(vm: ClubViewModel, nombre: String) {
     Tarjeta(Modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(Espacios.e3)) {
             TextoTitulo("$nombre está eliminado")
-            Text("Se conservan el histórico y los miembros; el acceso y el chat siguen revocados.", color = LocalColores.current.tintaSuave, style = Textos.cuerpo)
             Boton(if (vm.restaurando) "Restaurando…" else "Restaurar club", vm::restaurar, habilitado = !vm.restaurando)
             if (vm.mensajeDeAccion.isNotEmpty()) Mensaje(vm.mensajeDeAccion)
+            QueSeConserva()
+        }
+    }
+}
+
+/** «Qué se conserva», bajo un borde, con la flecha que gira; al abrirlo, la frase entera (el `<details>` de la web). */
+@Composable
+private fun QueSeConserva() {
+    val colores = LocalColores.current
+    var abierta by rememberSaveable { mutableStateOf(false) }
+    val giro by animateFloatAsState(if (abierta) 180f else 0f, label = "flecha")
+    Column(Modifier.widthIn(max = 360.dp).fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = Alturas.tactilMinimo)
+                .drawBehind { drawLine(colores.contorno, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }
+                .clickable(role = Role.Button) { abierta = !abierta }
+                .semantics { stateDescription = if (abierta) "Desplegado" else "Plegado" },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Qué se conserva", Modifier.weight(1f), color = colores.tintaSuave, style = Textos.cuerpo.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 1.em))
+            Icon(painterResource(Iconos.expandMore), contentDescription = null, tint = colores.tintaSuave, modifier = Modifier.size(20.dp).rotate(giro))
+        }
+        if (abierta) {
+            Text(
+                "Se conservan el histórico y los miembros; el acceso y el chat siguen revocados.",
+                Modifier.padding(bottom = Espacios.e2), color = colores.tintaSuave, style = Textos.cuerpo,
+            )
         }
     }
 }
@@ -766,13 +799,22 @@ private fun Pendiente(titulo: String, pequena: String?, botones: @Composable Row
 
 // --- Diálogos. ---
 
-/** El `window.prompt` de la denuncia, como diálogo: el motivo (hasta 1000 caracteres). */
+/**
+ * El `window.prompt` de la denuncia, como diálogo: solo el campo «Motivo de la denuncia» y su contador, que ya dice el
+ * máximo de 1000 caracteres; sin título, que repetiría el «Denunciar» que lo abre (estilos pendientes, D3a).
+ */
 @Composable
 private fun DialogoDeDenuncia(vm: ClubViewModel) {
+    val colores = LocalColores.current
     var motivo by rememberSaveable { mutableStateOf("") }
     DialogoModal(alCerrar = vm::cancelarDenuncia) {
-        Text("Describe brevemente el motivo de la denuncia (máximo 1.000 caracteres).", color = LocalColores.current.tinta, style = Textos.cuerpo)
-        CampoDeFormulario(motivo, { motivo = it }, "Motivo", Modifier.padding(top = Espacios.e3), lineas = 4, maximo = 1000)
+        Text("Motivo de la denuncia", color = colores.tintaSuave, style = Textos.rotulo)
+        CampoDeFormulario(
+            motivo, { motivo = it }, "",
+            Modifier.padding(top = Espacios.e2).semantics { contentDescription = "Motivo de la denuncia" },
+            lineas = 4, maximo = 1000,
+        )
+        Text("${motivo.length} / 1000", Modifier.fillMaxWidth().padding(top = Espacios.e1), color = colores.tintaSuave, style = Textos.cuerpo.copy(fontSize = rem(0.8)), textAlign = TextAlign.End)
         BotonesDeDialogo("Enviar", { vm.enviarDenuncia(motivo) }, vm::cancelarDenuncia, habilitado = motivo.isNotBlank())
     }
 }

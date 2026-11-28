@@ -101,7 +101,7 @@ fun PantallaPerfil(
     /** «Libros» y «Universos», de la colección ([Perfil.recuentos]). */
     recuentos: Pair<Int, Int>,
     alAbrirActividad: (ActividadReciente) -> Unit,
-    /** «Corregir y reenviar» una petición devuelta: el formulario de petición del Catálogo, relleno con lo enviado. */
+    /** «Corregir datos» de una petición devuelta: el formulario de petición del Catálogo, relleno con lo enviado. */
     alCorregirPeticion: (PeticionDeCatalogo) -> Unit,
     /** El avatar y el lápiz: el perfil de Yosiftware, que se edita en la web social. */
     alEditarPerfil: () -> Unit,
@@ -420,10 +420,15 @@ private fun TarjetaDePeticion(vm: PerfilViewModel, peticion: PeticionDeCatalogo,
         if (peticion.estado == "devuelta") {
             val enviando = peticion.id in vm.reenviando
             AreaDeTexto(vm.respuestas[peticion.id].orEmpty(), { vm.escribirRespuesta(peticion.id, it) }, "Tu respuesta")
-            Boton("Reenviar", { vm.reenviar(peticion) }, Modifier.fillMaxWidth().alpha(if (enviando) 0.45f else 1f), habilitado = !enviando)
-            // Corregir los datos (el ISBN, por ejemplo) antes de reenviar; las de tipo `otro`, solo con el comentario.
-            if (FormularioDePeticion.reenvio(peticion) != null) {
-                Boton("Corregir y reenviar", { alCorregir(peticion) }, Modifier.fillMaxWidth(), variante = VarianteDeBoton.Contorno, habilitado = !enviando)
+            // En una fila (D2a): «Corregir datos» abre el formulario (el ISBN, por ejemplo; las de tipo `otro` solo se
+            // reenvían con el comentario) y «Reenviar» contesta, apagado (no escondido, para que nada se mueva) hasta
+            // escribir la respuesta.
+            val puedeReenviar = vm.puedeReenviar(peticion.id)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Espacios.e2)) {
+                if (FormularioDePeticion.reenvio(peticion) != null) {
+                    Boton("Corregir datos", { alCorregir(peticion) }, Modifier.weight(1f), variante = VarianteDeBoton.Contorno, habilitado = !enviando, rellenoHorizontal = Espacios.e2)
+                }
+                Boton("Reenviar", { vm.reenviar(peticion) }, Modifier.weight(1f).alpha(if (puedeReenviar) 1f else 0.45f), habilitado = puedeReenviar, rellenoHorizontal = Espacios.e2)
             }
         }
     }

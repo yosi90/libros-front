@@ -2,7 +2,6 @@ package es.yosiftware.libros.ui.mensajes
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -27,16 +25,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import es.yosiftware.libros.ui.adaptable.LocalVentana
+import es.yosiftware.libros.ui.componentes.Insignia
+import es.yosiftware.libros.ui.componentes.PestanaDePalabra
 import es.yosiftware.libros.ui.componentes.Avatar
 import es.yosiftware.libros.ui.componentes.Boton
 import es.yosiftware.libros.ui.componentes.FilaDeLista
@@ -54,7 +50,6 @@ import es.yosiftware.libros.ui.tema.Iconos
 import es.yosiftware.libros.ui.tema.LocalColores
 import es.yosiftware.libros.ui.tema.Radios
 import es.yosiftware.libros.ui.tema.Textos
-import es.yosiftware.libros.ui.tema.rem
 
 // Comunidad › Mensajes: mobile-chat-view.component.html con el controlador chat.component.ts y el Sass de la APK de
 // Capacitor (5dc3120, mobile-chat-view.component.sass). En la vista Mobile no hay lista y conversación lado a lado: con
@@ -111,29 +106,11 @@ fun PantallaMensajes(
     }
 }
 
-/** `.m-messages__filters`: las píldoras de 40 dp, con desplazamiento horizontal y sin barra. */
+/** `.m-messages__filters`: las píldoras de filtro comunes (A2a), con desplazamiento horizontal y sin barra. */
 @Composable
 private fun Filtros(vm: MensajesViewModel) {
-    val colores = LocalColores.current
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(Espacios.e1)) {
-        FiltroDeChat.entries.forEach { filtro ->
-            val activo = vm.filtro == filtro
-            val forma = RoundedCornerShape(50)
-            Box(
-                Modifier.heightIn(min = 40.dp).clip(forma)
-                    .background(if (activo) colores.contenedorPrimario else colores.superficie)
-                    .border(1.dp, if (activo) Color.Transparent else colores.contorno, forma)
-                    .clickable(role = Role.Tab) { vm.filtro = filtro }
-                    .padding(horizontal = Espacios.e3 + 1.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    filtro.etiqueta,
-                    color = if (activo) colores.sobreContenedorPrimario else colores.tintaSuave,
-                    style = Textos.cuerpo.copy(fontSize = rem(0.75), fontWeight = FontWeight.Bold, lineHeight = rem(0.75)),
-                )
-            }
-        }
+        FiltroDeChat.entries.forEach { filtro -> PestanaDePalabra(filtro.etiqueta, vm.filtro == filtro, { vm.filtro = filtro }, enCaja = true) }
     }
 }
 
@@ -223,14 +200,7 @@ private fun FilaDeConversacion(conversacion: ConversacionDelChat, avatar: (Strin
             val fecha = FechasDeClubes.diaYHora(conversacion.fechaUltimoMensaje)
             if (fecha.isNotEmpty()) Text(fecha, color = colores.tintaSuave, style = Textos.nota)
             if (conversacion.noLeidos > 0) {
-                Text(
-                    if (conversacion.noLeidos > 99) "99+" else "${conversacion.noLeidos}",
-                    Modifier.widthIn(min = 24.dp).clip(RoundedCornerShape(50)).background(colores.primario).padding(5.dp)
-                        .semantics { contentDescription = "${conversacion.noLeidos} sin leer" },
-                    color = colores.sobrePrimario,
-                    style = Textos.cuerpo.copy(fontSize = rem(0.65), fontWeight = FontWeight.Bold, lineHeight = rem(0.65)),
-                    textAlign = TextAlign.Center,
-                )
+                Insignia(conversacion.noLeidos, Modifier.semantics { contentDescription = "${conversacion.noLeidos} sin leer" })
             }
         }
     }

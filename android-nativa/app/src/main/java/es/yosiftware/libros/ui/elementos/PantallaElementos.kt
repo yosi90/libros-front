@@ -87,6 +87,7 @@ import es.yosiftware.libros.ui.componentes.Boton
 import es.yosiftware.libros.ui.componentes.BotonDeIcono
 import es.yosiftware.libros.ui.componentes.HojaInferior
 import es.yosiftware.libros.ui.componentes.ListaVacia
+import es.yosiftware.libros.ui.componentes.Segmentado
 import es.yosiftware.libros.ui.componentes.VarianteDeBoton
 import es.yosiftware.libros.ui.componentes.rayaAbajo
 import es.yosiftware.libros.ui.componentes.rayaArriba
@@ -834,25 +835,12 @@ private fun HojaDeAlta(vm: ElementosViewModel, libro: Libro, tipo: Elemento) {
     }
 }
 
-/** El sexo con sus tres opciones a la vista («Chico», «Chica», «No sé»), como un segmentado. */
+/** El sexo con sus tres opciones a la vista («Chico», «Chica», «No sé»): su rótulo y el [Segmentado] común (A1a). */
 @Composable
 private fun SexoALaVista(valor: Int?, modifier: Modifier, alElegir: (Int) -> Unit) {
-    val colores = LocalColores.current
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("Sexo", style = Textos.cuerpo.copy(fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = colores.tintaSuave))
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(Radios.pildora).background(colores.superficieContenedor).padding(3.dp).selectableGroup()
-                .semantics { contentDescription = "Sexo" },
-        ) {
-            listOf(0 to "Chico", 1 to "Chica", 2 to "No sé").forEach { (opcion, texto) ->
-                val elegida = valor == opcion
-                Box(
-                    Modifier.weight(1f).heightIn(min = 42.dp).clip(Radios.pildora).background(if (elegida) colores.superficie else Color.Transparent)
-                        .selectable(elegida, role = Role.RadioButton) { alElegir(opcion) },
-                    contentAlignment = Alignment.Center,
-                ) { Text(texto, style = Textos.cuerpo.copy(fontSize = 14.sp, fontWeight = if (elegida) FontWeight.Bold else FontWeight.Medium, color = if (elegida) colores.primario else colores.tintaSuave)) }
-            }
-        }
+        Text("Sexo", style = Textos.cuerpo.copy(fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = LocalColores.current.tintaSuave))
+        Segmentado("Sexo", listOf(0 to "Chico", 1 to "Chica", 2 to "No sé"), valor, alElegir)
     }
 }
 

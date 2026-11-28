@@ -37,34 +37,20 @@
 .filters
     display: flex
     flex-wrap: wrap
-    gap: 6px
+    gap: var(--web-space-2)
 
+// Las categorías son fichas de filtro, como la disponibilidad de la Biblioteca (W4a): sin icono, con la marca en las
+// elegidas.
 .filter
-    display: inline-flex
-    align-items: center
-    gap: 4px
-    min-height: 32px
-    padding: 0 var(--web-space-3) 0 var(--web-space-2)
     color: var(--web-color-ink-muted)
-    font: 500 13px/1 var(--web-font-ui)
     background: var(--web-color-surface)
-    border: 1px solid var(--web-color-outline-strong)
-    border-radius: 999px
+    border: 1px solid var(--web-color-outline)
     cursor: pointer
+    @include web.chip
     @include web.focus-ring
 
-    mat-icon
-        width: 16px
-        height: 16px
-        font-size: 16px
-
-    &:hover
-        background: var(--web-color-surface-muted)
-
     &.is-selected
-        color: var(--web-color-primary)
-        background: var(--web-color-primary-soft)
-        border-color: transparent
+        @include web.chip-selected
 
 .summary
     margin: 0 0 var(--web-space-2)

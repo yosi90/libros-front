@@ -28,6 +28,7 @@ import {
     CatalogQuery,
     CatalogRequest,
     CatalogRequestAction,
+    CatalogSelectFilterField,
     CATALOG_NEW_WORKS_OPTIONS,
     isCatalogNewWorksWindow
 } from '../../../../interfaces/catalog';
@@ -404,22 +405,31 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
         this.loadCatalog();
     }
 
-    /** Filtro elegido en un <select> de Mobile o Web: vacío es «todos». */
-    applySelectFilter(field: 'status' | 'rating' | 'language' | 'style', event: Event): void {
-        const raw = (event.target as HTMLSelectElement).value;
-        const value = raw === '' ? '' : Number(raw);
-        if (field === 'status') this.selectedStatusFilter = value as ReadingStatusId | '';
-        if (field === 'rating') this.selectedRatingFilter = value;
-        if (field === 'language') this.selectedLanguageFilter = value;
-        if (field === 'style') this.selectedStyleFilter = value;
+    /**
+     * Pone un filtro del panel con el valor de su desplegable: vacío es «todos» (o «todas las fechas», en «Nuevos»). Lo
+     * usan los desplegables de la Web y las fichas que quitan un filtro.
+     */
+    setSelectFilter(field: CatalogSelectFilterField, raw: string): void {
+        if (field === 'new') {
+            this.selectedNewFilter = isCatalogNewWorksWindow(raw) ? raw : '';
+        } else {
+            const value = raw === '' ? '' : Number(raw);
+            if (field === 'status') this.selectedStatusFilter = value as ReadingStatusId | '';
+            if (field === 'rating') this.selectedRatingFilter = value;
+            if (field === 'language') this.selectedLanguageFilter = value;
+            if (field === 'style') this.selectedStyleFilter = value;
+        }
         this.applySelectFilters();
     }
 
-    /** El filtro «Nuevos» elegido en un <select> de Mobile o Web: vacío es «todas las fechas». */
+    /** Filtro elegido en un <select> de Mobile: vacío es «todos». */
+    applySelectFilter(field: Exclude<CatalogSelectFilterField, 'new'>, event: Event): void {
+        this.setSelectFilter(field, (event.target as HTMLSelectElement).value);
+    }
+
+    /** El filtro «Nuevos» elegido en un <select> de Mobile: vacío es «todas las fechas». */
     applyNewFilter(event: Event): void {
-        const raw = (event.target as HTMLSelectElement).value;
-        this.selectedNewFilter = isCatalogNewWorksWindow(raw) ? raw : '';
-        this.applySelectFilters();
+        this.setSelectFilter('new', (event.target as HTMLSelectElement).value);
     }
 
     /** «Proponer corrección» desde la ficha abierta, en cualquier presentación. */
@@ -781,6 +791,11 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
         this.isRequestModalOpen = true;
     }
 
+    /** La respuesta de moderación de la petición que se corrige; vacía si no la tiene. */
+    get resendingAnswer(): string {
+        return this.resendingRequest?.ComentarioResolucion?.trim() ?? '';
+    }
+
     private openResendFromQuery(requestId: number): void {
         void this.router.navigate([], { relativeTo: this.route, queryParams: { reenviar: null }, queryParamsHandling: 'merge', replaceUrl: true });
         this.catalogRequestSrv.listMine('devuelta').subscribe({
@@ -825,9 +840,13 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
         this.requestAllowanceError = getApiErrorMessage(error, 'Ya tienes cinco peticiones activas. Espera a que se resuelva alguna antes de crear otra.');
     }
 
+    /**
+     * Al corregir una petición devuelta, el formulario no lleva título: arriba va la respuesta de moderación
+     * (`resendingAnswer`), que es lo que hay que tener delante para saber qué arreglar (D1a). Sin ella, nada (D1b).
+     */
     requestModalTitle(): string {
         if (this.resendingRequest)
-            return 'Corregir y reenviar';
+            return '';
         if (this.requestPicksEntity)
             return 'Proponer corrección';
         if (this.requestAction === 'edicion')

@@ -10,6 +10,7 @@ import es.yosiftware.libros.LibrosApp
 import es.yosiftware.libros.push.EstadoDelPush
 import es.yosiftware.sesion.EstadoSesion
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import es.yosiftware.libros.ui.componentes.PestanaDePalabra
 import es.yosiftware.libros.ui.componentes.BotonDeTexto
 import android.Manifest
 import androidx.compose.ui.text.style.TextAlign
@@ -61,7 +62,6 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import es.yosiftware.libros.ui.componentes.Boton
 import es.yosiftware.libros.ui.componentes.EncimaDeTodo
 import es.yosiftware.libros.ui.componentes.VarianteDeBoton
-import es.yosiftware.libros.ui.comunidad.PestanaDePalabra
 import es.yosiftware.libros.ui.tema.Espacios
 import es.yosiftware.libros.ui.tema.Iconos
 import es.yosiftware.libros.ui.tema.LocalColores

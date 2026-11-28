@@ -1,3 +1,5 @@
+@use '../../../../../assets/css/web/primitives' as web
+
 // Consume los tokens Web emitidos en la raíz; no importa Sass de Wood ni de Mobile.
 :host
     display: contents
@@ -24,8 +26,12 @@
     &.is-collapsed
         width: var(--web-sidebar-collapsed)
 
-        .web-nav__brand-text, .web-nav__label, .web-nav__badge
+        .web-nav__brand-text, .web-nav__label
             display: none
+
+        // Plegada, la insignia pequeña va sobre el icono (W2a), como en la barra inferior.
+        .web-nav__badge
+            @include web.badge-on-icon(var(--web-color-canvas), 4px, 8px)
 
         .web-nav__item, .web-nav__brand
             justify-content: center
@@ -66,6 +72,7 @@
     border-top: 1px solid var(--web-color-outline)
 
 .web-nav__item
+    position: relative
     display: flex
     align-items: center
     gap: var(--web-space-3)
@@ -94,15 +101,8 @@
         background: var(--web-color-primary-soft)
 
 .web-nav__badge
-    min-width: 20px
+    @include web.badge
     margin-left: auto
-    padding: 1px 6px
-    color: var(--web-color-on-primary)
-    font-size: 11px
-    font-weight: 700
-    text-align: center
-    background: var(--web-color-primary)
-    border-radius: 999px
 
 .web-nav__actions
     display: flex
@@ -141,8 +141,11 @@
     .web-nav
         width: var(--web-sidebar-collapsed)
 
-        .web-nav__brand-text, .web-nav__label, .web-nav__badge, .web-nav__collapse
+        .web-nav__brand-text, .web-nav__label, .web-nav__collapse
             display: none
+
+        .web-nav__badge
+            @include web.badge-on-icon(var(--web-color-canvas), 4px, 8px)
 
         .web-nav__item, .web-nav__brand
             justify-content: center
@@ -196,7 +199,7 @@
         box-shadow: var(--web-shadow-float)
         transition: transform var(--web-motion)
 
-        .web-nav__brand-text, .web-nav__label, .web-nav__badge
+        .web-nav__brand-text, .web-nav__label
             display: initial
 
         .web-nav__item, .web-nav__brand
@@ -210,72 +213,21 @@
         &.is-open
             transform: none
 
-    // La barra inferior: tercera fila de la rejilla de la página (no flota sobre el contenido).
+    // La barra inferior (W1b, `web.tabbar`): tercera fila de la rejilla de la página (no flota sobre el contenido).
     .web-tabbar
         grid-row: 3
-        display: flex
-        box-sizing: border-box
-        padding: 0 var(--web-space-1) var(--app-safe-bottom, 0px)
-        background: var(--web-color-surface)
-        border-top: 1px solid var(--web-color-outline)
-
-    .web-tabbar__item
-        display: flex
-        flex: 1
-        flex-direction: column
-        align-items: center
-        justify-content: center
-        gap: 2px
-        min-width: 0
-        min-height: 60px
-        padding: var(--web-space-1) 0
-        color: var(--web-color-ink-muted)
-        font: 500 12px/1.2 var(--web-font-ui)
-        text-decoration: none
-        background: none
-        border: 0
-        cursor: pointer
-
-        &:focus-visible
-            outline: 2px solid var(--web-color-primary)
-            outline-offset: -2px
-
-        &.is-active
-            color: var(--web-color-primary)
-            font-weight: 600
-
-            .web-tabbar__icon
-                background: var(--web-color-primary-soft)
+        @include web.tabbar
 
     .web-tabbar__icon
         position: relative
         display: grid
         place-items: center
         width: 56px
-        height: 28px
-        border-radius: 999px
+        height: 24px
 
     .web-tabbar__badge
-        position: absolute
-        top: -2px
-        right: 8px
-        min-width: 16px
-        height: 16px
-        padding: 0 4px
-        box-sizing: border-box
-        color: var(--web-color-on-primary, #fff)
-        font: 700 10px/16px var(--web-font-ui)
-        text-align: center
-        background: var(--web-color-danger, #b3261e)
-        border-radius: 999px
-
-    .web-tabbar__sr
-        position: absolute
-        width: 1px
-        height: 1px
-        overflow: hidden
-        clip-path: inset(50%)
-        white-space: nowrap
+        @include web.badge
+        @include web.badge-on-icon(var(--web-color-surface))
 
 @media (prefers-reduced-motion: reduce)
     .web-nav

@@ -151,6 +151,12 @@ class PerfilViewModel(
         respuestas = respuestas + (id to texto)
     }
 
+    /**
+     * Si «Reenviar» está encendido: con algo escrito en «Tu respuesta» y sin un reenvío en marcha. Apagado, no llega a
+     * salir el error de [reenviar] (estilos pendientes, D2a).
+     */
+    fun puedeReenviar(id: Int): Boolean = id !in reenviando && respuestas[id]?.isNotBlank() == true
+
     /** «Reenviar» una petición devuelta con lo escrito en «Tu respuesta» (`respondReturnedRequest`). */
     fun reenviar(peticion: PeticionDeCatalogo) {
         if (peticion.id in reenviando) return
@@ -169,7 +175,7 @@ class PerfilViewModel(
         }
     }
 
-    /** La petición ya reenviada (con un comentario o desde «Corregir y reenviar»): sustituye a la devuelta. */
+    /** La petición ya reenviada (con un comentario o desde «Corregir datos»): sustituye a la devuelta. */
     fun recibirPeticion(actualizada: PeticionDeCatalogo) {
         peticiones = peticiones.map { if (it.id == actualizada.id) actualizada else it }
         respuestas = respuestas - actualizada.id

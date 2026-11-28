@@ -21,22 +21,16 @@
         &::-webkit-search-cancel-button
             display: none
 
+// El ámbito puesto: la ficha de filtro activo del Catálogo (W4a), a 28 px para caber en el campo.
 .web-search__chip
-    display: inline-flex
-    align-items: center
-    gap: 2px
-    padding: 2px 2px 2px 10px
-    color: var(--web-color-primary)
-    font-size: 13px
-    font-weight: 600
-    background: var(--web-color-primary-soft)
-    border-radius: 999px
+    @include web.chip($gap: 2px, $padding: 0 2px 0 10px, $selected: true, $height: 28px)
 
     button
         @include web.icon-button
         width: 22px
         height: 22px
         color: inherit
+        border-radius: 6px
 
         mat-icon
             width: 16px

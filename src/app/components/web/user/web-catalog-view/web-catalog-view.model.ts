@@ -1,4 +1,4 @@
-import { CatalogEntityType } from '../../../../interfaces/catalog';
+import { CatalogEntityType, CatalogSelectFilterField } from '../../../../interfaces/catalog';
 import type { MobileCatalogController } from '../../../mobile/user/mobile-catalog-view/mobile-catalog-view.model';
 
 /**
@@ -10,4 +10,5 @@ export type WebCatalogController = MobileCatalogController & {
     isRequestModalOpen: boolean;
     openNewRequest(type: CatalogEntityType): void;
     openGenericCorrection(): void;
+    setSelectFilter(field: CatalogSelectFilterField, value: string): void;
 };

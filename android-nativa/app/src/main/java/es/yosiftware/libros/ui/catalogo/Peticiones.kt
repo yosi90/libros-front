@@ -44,15 +44,24 @@ data class FormularioDePeticion(
      * nueva. Al enviarla se reenvía esa (`responder`) en vez de crear otra, y no cuenta para el cupo de activas.
      */
     val reenvio: Int? = null,
+    /**
+     * Al corregir una devuelta, su respuesta de moderación (`ComentarioResolucion`, sin espacios de sobra): va arriba
+     * del formulario en lugar del título, porque el formulario tapa la tarjeta (estilos pendientes, D1a). Vacía si no
+     * la tiene.
+     */
+    val respuesta: String = "",
 ) {
     val esCorreccion: Boolean get() = entidadId != null
     val esReenvio: Boolean get() = reenvio != null
     val accion: String get() = if (esCorreccion) "edicion" else "alta"
 
-    /** «Pedir nuevo libro», «Proponer corrección de libro» o «Corregir y reenviar» (`requestModalTitle`). */
+    /**
+     * «Pedir nuevo libro» o «Proponer corrección de libro» (`requestModalTitle`). Al corregir una devuelta, ninguno: arriba
+     * va su [respuesta] (D1a) y, sin ella, solo la X (D1b).
+     */
     val titulo: String
         get() = when {
-            esReenvio -> "Corregir y reenviar"
+            esReenvio -> ""
             esCorreccion -> "Proponer corrección de ${tipo.etiqueta.lowercase()}"
             else -> tipo.tituloDeAlta
         }
@@ -74,8 +83,8 @@ data class FormularioDePeticion(
             FormularioDePeticion(tipo, id, nombre, isbn.orEmpty(), fecha.orEmpty())
 
         /**
-         * «Corregir y reenviar» una petición devuelta (`openResendRequest`): el mismo formulario, relleno con su `Payload`,
-         * con su tipo, su acción y su entidad. `null` si no se corrige así: las de tipo `otro` (y las que no conoce esta
+         * «Corregir datos» de una petición devuelta (`openResendRequest`): el mismo formulario, relleno con su `Payload`,
+         * con su tipo, su acción, su entidad y su respuesta de moderación. `null` si no se corrige así: las de tipo `otro` (y las que no conoce esta
          * versión) solo se reenvían con un comentario.
          */
         fun reenvio(peticion: PeticionDeCatalogo): FormularioDePeticion? {
@@ -93,6 +102,7 @@ data class FormularioDePeticion(
                 sinopsis = texto("Sinopsis"),
                 comentario = texto("Comentario"),
                 reenvio = peticion.id,
+                respuesta = peticion.comentarioResolucion?.trim().orEmpty(),
             )
         }
     }

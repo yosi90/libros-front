@@ -78,32 +78,9 @@
         font-size: 12px
 
 .book__tabs
-    display: flex
     flex: none
-    align-self: stretch
-    gap: 2px
     margin-left: var(--web-space-4)
-
-    button
-        display: inline-flex
-        align-items: center
-        padding: 0 var(--web-space-3)
-        color: var(--web-color-ink-muted)
-        font: 500 14px/1 var(--web-font-ui)
-        white-space: nowrap
-        background: transparent
-        border: 0
-        border-block: 2px solid transparent
-        cursor: pointer
-        @include web.focus-ring
-
-        &:hover
-            color: var(--web-color-ink)
-
-        &.is-active
-            color: var(--web-color-ink)
-            font-weight: 600
-            border-bottom-color: var(--web-color-primary)
+    @include web.tabs(stretch)
 
 .book__tools
     display: flex
@@ -587,38 +564,8 @@
             display: none
 
     .book__bar
-        display: grid
         flex: none
-        grid-template-columns: repeat(4, minmax(0, 1fr))
-        min-height: 60px
-        padding-bottom: env(safe-area-inset-bottom, 0px)
-        background: var(--web-color-surface)
-        border-top: 1px solid var(--web-color-outline)
-
-        button
-            display: flex
-            flex-direction: column
-            align-items: center
-            justify-content: center
-            gap: 2px
-            min-height: 60px
-            color: var(--web-color-ink-muted)
-            font: 500 11px/1.2 var(--web-font-ui)
-            background: transparent
-            border: 0
-            border-top: 2px solid transparent
-            cursor: pointer
-            @include web.focus-ring
-
-            mat-icon
-                width: 24px
-                height: 24px
-                font-size: 24px
-
-            &.is-active
-                color: var(--web-color-ink)
-                font-weight: 600
-                border-top-color: var(--web-color-primary)
+        @include web.tabbar
 
     // En el móvil, el editor de parte es una hoja desde abajo, con los botones al alcance del pulgar.
     .structure
