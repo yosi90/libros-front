@@ -122,28 +122,8 @@
 
 // La vista, como pestañas subrayadas; la disponibilidad, como fichas.
 .view-tabs
-    display: flex
-    gap: var(--web-space-1)
     margin-right: var(--web-space-3)
-
-    button
-        min-height: 40px
-        padding: 0 var(--web-space-3)
-        color: var(--web-color-ink-muted)
-        font: 500 15px/1 var(--web-font-ui)
-        background: none
-        border: 0
-        border-bottom: 2px solid transparent
-        cursor: pointer
-        @include web.focus-ring
-
-        &:hover
-            color: var(--web-color-ink)
-
-        &.is-selected
-            color: var(--web-color-primary)
-            font-weight: 600
-            border-bottom-color: var(--web-color-primary)
+    @include web.tabs
 
 .filter-chips
     display: flex

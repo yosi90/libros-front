@@ -12,7 +12,7 @@
     <nav class="book__tabs" aria-label="Secciones del libro">
       @for (destination of destinations; track destination.key) {
         <button type="button" [class.is-active]="activeDestination === destination.key" [attr.aria-current]="activeDestination === destination.key ? 'page' : null"
-          (click)="openDestination(destination.key)">{{destination.label}}</button>
+          [attr.data-label]="destination.label" (click)="openDestination(destination.key)">{{destination.label}}</button>
       }
     </nav>
 
