@@ -111,8 +111,8 @@ object Perfil {
      */
     fun respuesta(peticion: PeticionDeCatalogo, respuesta: String): JSONObject {
         if (peticion.tipoEntidad != "otro") return JSONObject(peticion.payload.toString()).put("Comentario", respuesta)
-        val texto = (peticion.payload.opt("Texto") as? String)?.trim().orEmpty()
-        val titulo = (peticion.payload.opt("Titulo") as? String)?.trim().orEmpty()
+        val texto = peticion.textoDelPayload("Texto").trim()
+        val titulo = peticion.textoDelPayload("Titulo").trim()
         return JSONObject().put("Texto", if (texto.isEmpty()) respuesta else "$texto\n\n$respuesta").apply {
             if (titulo.isNotEmpty()) put("Titulo", titulo)
         }

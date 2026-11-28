@@ -31,6 +31,9 @@ data class PeticionDeCatalogo(
     val fechaCreacion: String?,
     val fechaResolucion: String?,
 ) {
+    /** Un texto del [payload], tal cual; vacío si falta o no es texto (`catalogRequestPayloadText`). */
+    fun textoDelPayload(clave: String): String = payload.opt(clave) as? String ?: ""
+
     companion object {
         fun de(json: JSONObject) = PeticionDeCatalogo(
             id = json.entero("Id") ?: 0,

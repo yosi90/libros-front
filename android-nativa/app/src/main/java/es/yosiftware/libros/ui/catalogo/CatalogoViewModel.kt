@@ -518,8 +518,7 @@ class CatalogoViewModel(
                 consultarActivas()
                 peticion = peticion?.copy(errorDeActivas = error.mensajeO("Ya tienes cinco peticiones activas. Espera a que se resuelva alguna antes de crear otra."))
             }
-            if (error.codigo == "catalog_request_isbn_required" && error.campo == "Payload.ISBN")
-                peticion = peticion?.let { it.copy(formulario = it.formulario.copy(errorDeIsbn = error.mensajeO("Revisa el ISBN de esta edición."))) }
+            marcarErrorDeIsbn(error)
             avisos.deError(error, "Error al enviar la petición")
         }) { creada ->
             val obraId = creada.entidadId
@@ -541,14 +540,19 @@ class CatalogoViewModel(
     private fun reenviarPeticion(id: Int, datos: Map<String, String>) {
         cargar({ peticiones.responder(id, JSONObject(datos)) }, alFallar = { error ->
             peticion = peticion?.copy(enviando = false)
-            if (error.codigo == "catalog_request_isbn_required" && error.campo == "Payload.ISBN")
-                peticion = peticion?.let { it.copy(formulario = it.formulario.copy(errorDeIsbn = error.mensajeO("Revisa el ISBN de esta edición."))) }
+            marcarErrorDeIsbn(error)
             avisos.deError(error, "No se pudo reenviar la petición")
         }) { reenviada ->
             avisos.exito("Petición reenviada")
             alReenviar?.invoke(reenviada)
             cerrarPeticion()
         }
+    }
+
+    /** Al crear o al reenviar, el ISBN que la API pide para la edición se marca bajo su campo (`markRequestIsbnError`). */
+    private fun marcarErrorDeIsbn(error: ErrorDeLibros) {
+        if (error.codigo == "catalog_request_isbn_required" && error.campo == "Payload.ISBN")
+            peticion = peticion?.let { it.copy(formulario = it.formulario.copy(errorDeIsbn = error.mensajeO("Revisa el ISBN de esta edición."))) }
     }
 
     private fun abrirPeticion(formulario: FormularioDePeticion) {

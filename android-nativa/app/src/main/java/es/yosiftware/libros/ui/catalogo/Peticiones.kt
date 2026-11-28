@@ -92,15 +92,14 @@ data class FormularioDePeticion(
             val tipo = TipoDePeticion.de(peticion.tipoEntidad) ?: return null
             if (peticion.accion != "alta" && peticion.accion != "edicion") return null
             val entidadId = if (peticion.accion == "edicion") peticion.entidadId ?: return null else null
-            fun texto(clave: String) = peticion.payload.opt(clave) as? String ?: ""
             return FormularioDePeticion(
                 tipo = tipo,
                 entidadId = entidadId,
-                nombre = texto("Nombre"),
-                isbn = texto("ISBN"),
-                fechaPublicacion = texto("FechaPublicacion"),
-                sinopsis = texto("Sinopsis"),
-                comentario = texto("Comentario"),
+                nombre = peticion.textoDelPayload("Nombre"),
+                isbn = peticion.textoDelPayload("ISBN"),
+                fechaPublicacion = peticion.textoDelPayload("FechaPublicacion"),
+                sinopsis = peticion.textoDelPayload("Sinopsis"),
+                comentario = peticion.textoDelPayload("Comentario"),
                 reenvio = peticion.id,
                 respuesta = peticion.comentarioResolucion?.trim().orEmpty(),
             )
