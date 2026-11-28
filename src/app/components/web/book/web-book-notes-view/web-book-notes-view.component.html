@@ -39,7 +39,7 @@
           <div class="note__confirm" role="alertdialog" [attr.aria-label]="'Eliminar ' + note.Nombre">
             <span>¿Eliminar esta nota?</span>
             <button class="web-button web-button--small" type="button" (click)="c.cancelDelete()">Cancelar</button>
-            <button class="web-button web-button--small web-button--danger" type="button" [disabled]="c.deleting" (click)="c.confirmDelete()">Eliminar</button>
+            <button class="web-button web-button--small web-button--danger-solid" type="button" [disabled]="c.deleting" (click)="c.confirmDelete()">Eliminar</button>
           </div>
         }
       </article>
