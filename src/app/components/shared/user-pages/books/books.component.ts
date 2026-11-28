@@ -1,5 +1,5 @@
 import { WebLibraryViewComponent } from '../../../web/user/web-library-view/web-library-view.component';
-import { Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { distinctUntilChanged, filter, finalize, forkJoin, switchMap } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
@@ -222,6 +222,7 @@ export class BooksComponent implements OnInit {
         private collectionSrv: CollectionService,
         private session: PlatformSessionService,
         private host: ElementRef<HTMLElement>,
+        private changeDetector: ChangeDetectorRef,
         private adaptiveLayout: AdaptiveLayoutService,
         private presentation: PresentationModeService,
         private anthologyApi: AntologyService,
@@ -1121,6 +1122,9 @@ export class BooksComponent implements OnInit {
             if (location.sagaId !== null)
                 this.expandedSagaIds.add(location.sagaId);
         }
+        // La orden puede llegar fuera de la zona de Angular: sin marcar la vista, el siguiente repintado (dirigido) se
+        // la saltaba; la tarjeta no aparecía hasta otro evento y Wood daba NG0100 en `[expanded]`.
+        this.changeDetector.markForCheck();
 
         this.scrollToLibraryItem(`[data-library-item="${target.type}-${target.id}"]`);
         return true;

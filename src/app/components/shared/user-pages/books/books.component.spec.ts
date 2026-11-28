@@ -291,6 +291,7 @@ describe('BooksComponent revelar una obra', () => {
         const tarjeta = { scrollIntoView: jasmine.createSpy('scrollIntoView') };
         component.tarjeta = tarjeta;
         component.host = { nativeElement: { querySelector: jasmine.createSpy('querySelector').and.returnValue(tarjeta) } };
+        component.changeDetector = { markForCheck: jasmine.createSpy('markForCheck') };
         component.universeStore = { hasLoadedUniverses: () => true };
         let pendiente: any = null;
         component.catalogViewState = {
@@ -323,6 +324,8 @@ describe('BooksComponent revelar una obra', () => {
 
         expect([...component.expandedUniverseIds]).toEqual([2]);
         expect([...component.expandedSagaIds]).toEqual([21]);
+        // La orden puede llegar fuera de la zona de Angular: la vista se marca para repintarse.
+        expect(component.changeDetector.markForCheck).toHaveBeenCalled();
         expect(component.host.nativeElement.querySelector).toHaveBeenCalledWith('[data-library-item="book-5"]');
         expect(component.tarjeta.scrollIntoView).toHaveBeenCalled();
     });

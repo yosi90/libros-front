@@ -4,6 +4,10 @@ Versionado semántico (`ecosistema-kit/VERSIONADO.md`): una nota por versión pu
 
 ## Web
 
+### 1.6.2 (2026-11-28)
+
+Al ir a un libro de tu Biblioteca desde otra pantalla, la Biblioteca abre su universo y su saga y lo enseña siempre; antes, a veces se quedaba sin repintar hasta tocar algo.
+
 ### 1.6.1 (2026-11-28)
 
 Sin cambios para quien la usa: piezas repetidas unidas en un solo sitio (revisión de duplicados).
