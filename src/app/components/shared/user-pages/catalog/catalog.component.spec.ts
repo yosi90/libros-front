@@ -66,6 +66,14 @@ describe('CatalogComponent', () => {
         expect(component.selectedRatingFilter).toBe(3);
         expect(component.selectedLanguageFilter).toBe('');
         expect(catalogSrv.getBooks).toHaveBeenCalledTimes(2);
+
+        // La Web pasa el valor del desplegable, sin evento; también para quitar un filtro desde su ficha.
+        component.setSelectFilter('style', '9');
+        component.setSelectFilter('new', '30d');
+        component.setSelectFilter('rating', '');
+        expect(component.selectedStyleFilter).toBe(9);
+        expect(component.selectedNewFilter).toBe('30d');
+        expect(component.selectedRatingFilter).toBe('');
     });
 
     it('el filtro «Nuevos» pide las altas del plazo y ordena de la más reciente a la más antigua', () => {

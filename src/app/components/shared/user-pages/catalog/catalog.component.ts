@@ -28,6 +28,7 @@ import {
     CatalogQuery,
     CatalogRequest,
     CatalogRequestAction,
+    CatalogSelectFilterField,
     CATALOG_NEW_WORKS_OPTIONS,
     isCatalogNewWorksWindow
 } from '../../../../interfaces/catalog';
@@ -404,22 +405,31 @@ export class CatalogComponent extends PublicDetailHost implements OnInit, OnDest
         this.loadCatalog();
     }
 
-    /** Filtro elegido en un <select> de Mobile o Web: vacío es «todos». */
-    applySelectFilter(field: 'status' | 'rating' | 'language' | 'style', event: Event): void {
-        const raw = (event.target as HTMLSelectElement).value;
-        const value = raw === '' ? '' : Number(raw);
-        if (field === 'status') this.selectedStatusFilter = value as ReadingStatusId | '';
-        if (field === 'rating') this.selectedRatingFilter = value;
-        if (field === 'language') this.selectedLanguageFilter = value;
-        if (field === 'style') this.selectedStyleFilter = value;
+    /**
+     * Pone un filtro del panel con el valor de su desplegable: vacío es «todos» (o «todas las fechas», en «Nuevos»). Lo
+     * usan los desplegables de la Web y las fichas que quitan un filtro.
+     */
+    setSelectFilter(field: CatalogSelectFilterField, raw: string): void {
+        if (field === 'new') {
+            this.selectedNewFilter = isCatalogNewWorksWindow(raw) ? raw : '';
+        } else {
+            const value = raw === '' ? '' : Number(raw);
+            if (field === 'status') this.selectedStatusFilter = value as ReadingStatusId | '';
+            if (field === 'rating') this.selectedRatingFilter = value;
+            if (field === 'language') this.selectedLanguageFilter = value;
+            if (field === 'style') this.selectedStyleFilter = value;
+        }
         this.applySelectFilters();
     }
 
-    /** El filtro «Nuevos» elegido en un <select> de Mobile o Web: vacío es «todas las fechas». */
+    /** Filtro elegido en un <select> de Mobile: vacío es «todos». */
+    applySelectFilter(field: Exclude<CatalogSelectFilterField, 'new'>, event: Event): void {
+        this.setSelectFilter(field, (event.target as HTMLSelectElement).value);
+    }
+
+    /** El filtro «Nuevos» elegido en un <select> de Mobile: vacío es «todas las fechas». */
     applyNewFilter(event: Event): void {
-        const raw = (event.target as HTMLSelectElement).value;
-        this.selectedNewFilter = isCatalogNewWorksWindow(raw) ? raw : '';
-        this.applySelectFilters();
+        this.setSelectFilter('new', (event.target as HTMLSelectElement).value);
     }
 
     /** «Proponer corrección» desde la ficha abierta, en cualquier presentación. */
